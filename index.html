@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#120c0f">
+<title>Entre Cartas — Manual do Baralho Cigano</title>
+<link rel="preload" href="assets/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/hero.jpg" as="image">
+<style>
+@font-face{font-family:"Cormorant";src:url(assets/cormorant.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(assets/cormorant-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+:root{
+  color-scheme:dark;
+  --base:#110b0e;--plum:#2a1424;--plum-2:#3d1d33;--wine:#5a2140;
+  --gold:#d9b874;--gold-2:#f3dca4;--gold-dim:#8f7646;
+  --ink:#efe6d6;--muted:#b8aa95;--line:rgba(217,184,116,.2);--line-2:rgba(217,184,116,.42);
+  --serif:"Cormorant",Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --nav-h:64px;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--nav-h)}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 80% 60% at 85% 10%,rgba(90,33,64,.35),transparent 60%),radial-gradient(ellipse 70% 50% at 0% 100%,rgba(61,29,51,.45),transparent 60%)}
+img{max-width:100%}
+a{color:var(--gold)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
+p{margin:.6em 0;color:var(--muted)}
+button,select,input{font:inherit;color:var(--ink)}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- navegação ---------- */
+.topnav{position:fixed;inset:0 0 auto;z-index:40;height:var(--nav-h);display:flex;align-items:center;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+.topnav.solid{background:rgba(17,11,14,.78);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.topnav .wrap{display:flex;align-items:center;gap:6px;width:100%}
+.brand{font:600 20px/1 var(--serif);letter-spacing:.18em;color:var(--gold-2);text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand span{color:var(--gold)}
+.navlinks{display:flex;gap:2px}
+.navlinks a{position:relative;padding:8px 14px;font-size:14px;color:var(--muted);text-decoration:none;letter-spacing:.04em;transition:color .3s}
+.navlinks a::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.navlinks a:hover,.navlinks a.on{color:var(--gold-2)}
+.navlinks a.on::after{transform:scaleX(1)}
+.progress{position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2));transform-origin:left;transform:scaleX(0)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:-6% 0 -6% 0;z-index:-3;background:url(assets/hero.jpg) 70% 50%/cover no-repeat;transform:scale(1.08);animation:kenburns 26s ease-in-out infinite alternate;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0 0 auto;height:140px;z-index:-1;background:linear-gradient(rgba(14,8,11,.75),transparent);pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(14,8,11,.96) 0%,rgba(14,8,11,.82) 34%,rgba(14,8,11,.2) 70%,rgba(14,8,11,.35) 100%),linear-gradient(0deg,var(--base) 0%,transparent 28%)}
+.flame{position:absolute;z-index:-1;width:34vmax;height:34vmax;left:62%;top:8%;border-radius:50%;background:radial-gradient(circle,rgba(255,196,110,.20),transparent 62%);mix-blend-mode:screen;animation:flicker 3.2s ease-in-out infinite;pointer-events:none}
+.flame.b{left:76%;top:22%;width:22vmax;height:22vmax;animation-duration:2.4s;animation-delay:-1s}
+#dust{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1;pointer-events:none}
+.hero .wrap{width:100%;padding-top:var(--nav-h)}
+.hero-copy{max-width:620px}
+.hero h1{font-size:clamp(46px,7.4vw,96px);font-weight:400;letter-spacing:-.01em;margin:18px 0 18px;color:var(--gold-2)}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);filter:blur(8px);animation:wordIn 1.1s var(--ease) forwards}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:#d4c7b2;max-width:520px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;border:1px solid var(--line-2);background:rgba(20,12,16,.5);color:var(--gold-2);text-decoration:none;font-size:15px;letter-spacing:.03em;transition:transform .35s var(--ease),background .35s,border-color .35s,box-shadow .35s}
+.btn:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 10px 30px -10px rgba(217,184,116,.45)}
+.btn.primary{background:linear-gradient(135deg,var(--gold-2),var(--gold) 60%,#b8924e);color:#1b1009;border-color:transparent;font-weight:600}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:44px}
+.stat b{display:block;font:500 34px/1 var(--serif);color:var(--gold-2)}
+.stat span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.scroll-cue i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
+
+/* ---------- seções ---------- */
+.section{position:relative;padding:110px 0 70px}
+.section-head{max-width:720px;margin-bottom:38px}
+.section-head h2{font-size:clamp(38px,5vw,62px);color:var(--gold-2);margin:14px 0 12px}
+.section-head p{font-size:17px}
+.divider{position:relative;z-index:1;display:flex;justify-content:center;padding:10px 0}
+.divider svg{width:min(560px,80vw);height:40px;overflow:visible}
+.divider path,.divider circle{fill:none;stroke:var(--gold);stroke-width:1;stroke-dasharray:var(--len,400);stroke-dashoffset:var(--len,400);transition:stroke-dashoffset 1.8s var(--ease)}
+.divider .moon{fill:var(--gold);fill-opacity:0;transition:fill-opacity 1s 1s}
+.divider.in path,.divider.in circle{stroke-dashoffset:0}
+.divider.in .moon{fill-opacity:.9}
+
+[data-reveal]{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity 1s var(--ease),transform 1.1s var(--ease),filter 1s var(--ease);transition-delay:var(--d,0s)}
+[data-reveal].in{opacity:1;transform:none;filter:none}
+
+/* manual */
+.manual-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.manual-text p{font-size:17px}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,rgba(61,29,51,.35),rgba(20,12,16,.35))}
+.steps li::before{content:counter(s,upper-roman);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);font:500 20px/1 var(--serif);color:var(--gold)}
+.steps h3{font-size:22px;color:var(--gold-2)}
+.steps p{margin:4px 0 0;font-size:15px}
+.frame{position:relative;border-radius:18px;padding:10px;background:linear-gradient(145deg,rgba(217,184,116,.5),rgba(217,184,116,.05) 40%,rgba(217,184,116,.35));box-shadow:0 40px 80px -30px #000}
+.frame .pic{border-radius:12px;overflow:hidden;aspect-ratio:4/3.3}
+.frame img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.frame:hover img{transform:scale(1.1)}
+.frame figcaption{position:absolute;left:28px;bottom:24px;font:italic 18px/1.3 var(--serif);color:var(--gold-2);text-shadow:0 2px 12px #000}
+.note{font-size:14px;border-left:2px solid var(--gold-dim);padding-left:14px;margin-top:22px}
+
+/* cartas (arte) */
+.art{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#4a2a3b,#1c1116);border:1px solid var(--line-2);color:var(--gold)}
+.art .deck-face{position:absolute;inset:0;background-image:url(assets/baralho.jpg);background-size:600% 600%;background-position:var(--card-x) var(--card-y);background-repeat:no-repeat}
+.art .fs{font-size:30px;line-height:1}
+.art .fn{position:absolute;top:4px;left:7px;font-size:11px}
+
+/* catálogo */
+.catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:16px}
+.cat{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:9px;text-align:center;opacity:0;transform:translateY(24px) rotate(var(--r,0deg));transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.catalog.in .cat{opacity:1;transform:none}
+.cat .art{transition:transform .45s var(--ease),box-shadow .45s,border-color .45s;box-shadow:0 14px 26px -14px #000}
+.cat:hover .art,.cat:focus-visible .art{transform:translateY(-8px) rotate(-1.5deg);border-color:var(--gold);box-shadow:0 26px 40px -16px #000,0 0 0 1px var(--gold),0 0 32px -6px rgba(217,184,116,.5)}
+.cat.active .art{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 36px -4px rgba(217,184,116,.6)}
+.cat .nm{font:500 18px/1.1 var(--serif);color:var(--ink)}
+.cat .no{font-size:11px;letter-spacing:.18em;color:var(--gold-dim)}
+
+/* combinações */
+.combos{position:relative}
+.study{display:grid;grid-template-columns:190px 1fr;gap:34px;align-items:center;padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,rgba(61,29,51,.55),rgba(17,11,14,.65));box-shadow:0 30px 60px -40px #000;overflow:hidden;position:relative}
+.study::after{content:"";position:absolute;inset:0;background:url(assets/verso.jpg) right -80px center/280px auto no-repeat;opacity:.06;pointer-events:none}
+.study .art{width:100%;border-radius:12px;box-shadow:0 24px 40px -16px #000}
+.study.swap .art{animation:flipIn .8s var(--ease)}
+.study.swap .study-info{animation:fadeUp .7s var(--ease)}
+.study h3{font-size:clamp(34px,4vw,48px);color:var(--gold-2);margin:8px 0 6px}
+.study .ess{font:italic 21px/1.45 var(--serif);color:#e3d5bd;margin:0 0 14px}
+.kw{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.kw span{font-size:12px;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line-2);color:var(--gold)}
+.study dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15px}
+.study dt{color:var(--gold);font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding-top:3px}
+.study dd{margin:0;color:var(--muted)}
+.controls{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;margin:26px 0 12px;position:sticky;top:calc(var(--nav-h) + 8px);z-index:5;padding:12px;border-radius:16px;background:rgba(17,11,14,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line)}
+.controls label{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 6px 4px}
+.controls select,.controls input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#1b1116;transition:border-color .3s}
+.controls select:focus,.controls input:focus{border-color:var(--gold);outline:none}
+.count{font-size:14px;margin:6px 4px 16px}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:16px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(42,20,36,.7),rgba(20,12,16,.7));transition:transform .4s var(--ease),border-color .4s,box-shadow .4s;animation:deal .6s var(--ease) both;animation-delay:var(--d,0s)}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px);border-color:var(--line-2);box-shadow:0 20px 40px -24px #000,0 0 0 1px rgba(217,184,116,.15)}
+.duo{position:relative;width:86px;height:84px}
+.duo .art{position:absolute;width:50px;top:4px;transition:transform .5s var(--ease);box-shadow:0 8px 16px -8px #000}
+.duo .art:first-child{left:0;transform:rotate(-8deg)}
+.duo .art:last-child{left:32px;transform:rotate(7deg)}
+.tile:hover .duo .art:first-child{transform:rotate(-14deg) translate(-4px,-2px)}
+.tile:hover .duo .art:last-child{transform:rotate(13deg) translate(6px,-2px)}
+.tile h3{font-size:22px;color:var(--gold-2)}
+.tile .rd{margin:4px 0 8px;color:var(--ink);font-size:15px;line-height:1.45}
+.tile .more{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dim)}
+.tone{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-right:10px}
+.tone::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.t-pos{color:#e8c770}.t-neu{color:#b5a7c9}.t-mix{color:#e49a6e}.t-neg{color:#d07a8c}
+.empty{padding:30px 0;text-align:center}
+
+/* tiragens */
+.methods{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chip{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(27,17,22,.7);font-size:14px;transition:all .35s var(--ease)}
+.chip:hover{border-color:var(--line-2)}
+.chip.on{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#1b1009;border-color:transparent;font-weight:600}
+.chip small{opacity:.7;margin-left:4px}
+.method-desc{min-height:1.7em;font-style:italic;font-family:var(--serif);font-size:20px;color:#d9cab0}
+.draw-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.draw-actions .btn{padding:10px 18px;font-size:14px;cursor:pointer}
+.tabletop{position:relative;border-radius:22px;padding:46px 28px;min-height:330px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:16px;background:url(assets/mesa.jpg) center/cover;box-shadow:inset 0 0 120px 30px rgba(0,0,0,.75),0 40px 80px -40px #000;border:1px solid var(--line);overflow:hidden}
+.tabletop::before{content:"";position:absolute;left:50%;top:50%;width:70%;height:80%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(255,190,110,.13),transparent 70%);pointer-events:none;animation:flicker 4s ease-in-out infinite}
+.slot{position:relative;width:118px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.tabletop.grid9{display:grid;grid-template-columns:repeat(3,118px)}
+.tabletop.cross{display:grid;grid-template-columns:repeat(3,118px);grid-template-areas:". b ." "d a e" ". c ."}
+.tabletop.cross .slot:nth-child(1){grid-area:a}.tabletop.cross .slot:nth-child(2){grid-area:b}.tabletop.cross .slot:nth-child(3){grid-area:c}.tabletop.cross .slot:nth-child(4){grid-area:d}.tabletop.cross .slot:nth-child(5){grid-area:e}
+.tabletop.real{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;padding:30px 18px}
+.tabletop.real .slot,.tabletop.mandala .slot{width:auto}
+.tabletop.real .lbl{font-size:9px}
+.tabletop.mandala{display:grid;grid-template-columns:repeat(6,minmax(0,118px))}
+.flip{all:unset;cursor:pointer;position:relative;width:100%;aspect-ratio:2/3;perspective:900px;animation:dealIn .7s var(--ease) both;animation-delay:var(--d,0s)}
+.flip .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s var(--ease)}
+.flip.open .inner{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px;overflow:hidden;box-shadow:0 14px 24px -12px #000}
+.flip .back{background:url(assets/verso.jpg) center/cover;border:1px solid rgba(217,184,116,.5)}
+.flip .front{transform:rotateY(180deg)}
+.flip .front .art{width:100%;height:100%;border-radius:8px}
+.flip:hover .inner{translate:0 -6px}
+.flip.open:hover .face{box-shadow:0 0 0 1px var(--gold),0 0 28px -4px rgba(217,184,116,.6)}
+.lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#d9cab0;text-align:center;text-shadow:0 1px 6px #000}
+.lbl b{display:block;font:500 15px/1.1 var(--serif);letter-spacing:0;text-transform:none;color:var(--gold-2)}
+.hint{text-align:center;font-size:14px}
+.draw-pairs{display:grid;gap:8px;margin-top:20px}
+.pl{all:unset;cursor:pointer;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(27,17,22,.6);animation:fadeUp .6s var(--ease) both;transition:border-color .3s}
+.pl:hover{border-color:var(--line-2)}
+.pl b{font:500 19px/1.2 var(--serif);color:var(--gold-2)}
+.pl span{color:var(--ink);font-size:15px}
+.pl em{margin-left:auto;font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dim)}
+
+.site-footer{
+  position:relative;z-index:1;margin-top:40px;padding:clamp(38px,6vw,76px) 0 24px;
+  border-top:1px solid var(--line);
+  background:radial-gradient(ellipse at 12% 0%,rgba(102,54,76,.3),transparent 58%),
+    linear-gradient(180deg,#1b1016eb,#110b0ef7),url(assets/mesa.jpg) center/cover;
+}
+.site-footer::before{
+  content:"";position:absolute;top:-1px;left:50%;width:min(230px,55%);height:1px;
+  transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.footer-grid{display:grid;grid-template-columns:1fr minmax(300px,440px);align-items:center;gap:32px}
+.footer-brand{display:flex;align-items:center;gap:18px}
+.footer-mark{
+  display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:50%;
+  border:1px solid var(--line-2);background:#24151f;
+  box-shadow:inset 0 0 0 5px #24151f,inset 0 0 0 6px var(--line);
+  color:var(--gold);font:500 35px/1 var(--serif);
+}
+.footer-brand h2{font-size:clamp(37px,5vw,56px);color:var(--gold-2)}
+.footer-brand p{margin:5px 0 0;font-size:14px}
+.footer-quote{font:italic 19px/1.4 var(--serif)!important;color:#d9cab0!important;max-width:420px;margin-top:12px!important}
+.footer-fan{position:relative;flex:none;width:150px;height:124px;margin:0 6px 0 4px}
+.footer-fan i{position:absolute;left:42px;top:8px;width:66px;aspect-ratio:2/3;border-radius:7px;background:url(assets/verso.jpg) center/cover;box-shadow:0 0 0 1px rgba(217,184,116,.55),0 14px 24px -10px #000;transform-origin:50% 110%;transition:transform .6s var(--ease)}
+.footer-fan i:nth-child(1){transform:rotate(-16deg) translateX(-14px)}
+.footer-fan i:nth-child(3){transform:rotate(16deg) translateX(14px)}
+.site-footer:hover .footer-fan i:nth-child(1){transform:rotate(-24deg) translateX(-22px)}
+.site-footer:hover .footer-fan i:nth-child(3){transform:rotate(24deg) translateX(22px)}
+.footer-bottom small{color:var(--gold-dim);font-size:12px}
+@media(max-width:700px){.footer-grid{grid-template-columns:1fr}.footer-brand{flex-direction:column;align-items:flex-start}.footer-bottom{flex-direction:column;align-items:flex-start}}
+.footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.footer-links a{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;
+  padding:8px 12px;border:1px solid var(--line);border-radius:10px;
+  background:rgba(17,11,14,.38);color:var(--ink);text-decoration:none;font-size:14px;
+}
+.footer-links span{color:var(--gold)}
+.footer-links a:hover,.footer-links a:focus-visible{border-color:var(--gold);color:var(--gold-2)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  border-top:1px solid var(--line);margin-top:32px;padding-top:16px;
+}
+.footer-bottom p{margin:0;font-size:13px}
+.footer-top{flex:none;min-height:44px;padding:8px 14px;font-size:13px}
+
+/* ---------- diálogo de combinação ---------- */
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(860px,94vw);width:100%;max-height:92svh;overflow:visible}
+dialog::backdrop{background:rgba(8,4,6,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog[open]{animation:dlgIn .55s var(--ease)}
+dialog[open]::backdrop{animation:fade .4s ease}
+.dlg{position:relative;display:flex;flex-direction:column;max-height:92svh;overflow:hidden;border-radius:22px;border:1px solid var(--line-2);background:linear-gradient(160deg,#2a1424 0%,#170e13 45%,#120b0f 100%);box-shadow:0 50px 100px -30px #000}
+.dlg-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;padding:32px 38px 6px}
+.dlg-x{position:absolute;z-index:1;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:#24131d;font-size:24px;line-height:1;color:var(--gold-2)}
+.dlg-head{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin:0 30px 20px 0}
+.dlg-cards{display:flex;gap:10px;perspective:1000px}
+.dlg-cards figure{margin:0}
+.dlg-cards figcaption{margin-top:6px;text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.dlg-cards .art{width:96px;border-radius:10px;box-shadow:0 20px 30px -14px #000}
+.dlg-cards.go .art{animation:flipIn .8s var(--ease) both}
+.dlg-cards.go figure:last-child .art{animation-delay:.12s}
+.dlg-head h2{font-size:clamp(30px,4vw,44px);color:var(--gold-2);margin:8px 0 6px}
+.dlg-head .rd{font:italic 22px/1.35 var(--serif);color:#eadcc3;margin:0 0 10px}
+.dlg-body{display:grid;gap:4px}
+.dlg-body.go>*{animation:fadeUp .7s var(--ease) both}
+.dlg-body.go>*:nth-child(2){animation-delay:.06s}.dlg-body.go>*:nth-child(3){animation-delay:.12s}.dlg-body.go>*:nth-child(4){animation-delay:.18s}.dlg-body.go>*:nth-child(5){animation-delay:.24s}.dlg-body.go>*:nth-child(6){animation-delay:.3s}
+.blk{padding:16px 0;border-top:1px solid var(--line)}
+.blk h3{font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.blk p{margin:0;color:#d7cab5;font-size:16px;line-height:1.75}
+.blk p+p{margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.quote{font:italic 21px/1.45 var(--serif)!important;color:var(--gold-2)!important}
+.dlg-foot{display:flex;gap:10px;flex-wrap:wrap;padding:12px 38px 16px;border-top:1px solid var(--line);background:#1b1016}
+.dlg-foot .btn{cursor:pointer;padding:10px 18px;font-size:14px}
+.real-scroll-help{display:none}
+
+/* ---------- transição entre seções ---------- */
+.veil{position:fixed;inset:0;z-index:100;pointer-events:none;visibility:hidden}
+.veil.on{visibility:visible;pointer-events:auto}
+.veil .half{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(90deg,#110b0e66,transparent,#110b0e66),url(assets/mesa.jpg) center/cover,#1d0f18;box-shadow:0 0 60px 10px rgba(0,0,0,.6);transition:transform .36s cubic-bezier(.7,0,.25,1)}
+.veil .half.l{left:0;transform:translateX(-101%);border-right:1px solid var(--gold-dim);background-position:right center}
+.veil .half.r{right:0;transform:translateX(101%);border-left:1px solid var(--gold-dim);background-position:left center}
+.veil.close .half{transform:none}
+.veil .seal{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:14px;transform:translate(-50%,-50%);opacity:0;transition:opacity .16s;perspective:600px}
+.veil.close .seal{opacity:1;transition-delay:.16s}
+.veil .vcard{width:clamp(72px,13vw,100px);aspect-ratio:2/3;border-radius:10px;background:url(assets/verso.jpg) center/cover;box-shadow:0 0 0 1px var(--gold),0 0 50px rgba(217,184,116,.35);transform:rotateY(90deg)}
+.veil.close .vcard{animation:sealSpin .38s var(--ease) .16s forwards}
+.veil .vlabel{font:italic 30px/1 var(--serif);color:var(--gold-2);letter-spacing:.04em;text-align:center;text-shadow:0 2px 20px #000}
+
+/* ---------- keyframes ---------- */
+@keyframes kenburns{from{transform:scale(1.08) translate3d(0,0,0)}to{transform:scale(1.16) translate3d(-1.5%,-1%,0)}}
+@keyframes flicker{0%,100%{opacity:.85;transform:scale(1)}20%{opacity:1}35%{opacity:.7;transform:scale(1.03)}55%{opacity:.95}75%{opacity:.75;transform:scale(.98)}}
+@keyframes wordIn{to{opacity:1;transform:none;filter:none}}
+@keyframes cue{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@keyframes deal{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes dealIn{from{opacity:0;transform:translate(var(--fx,0),-120px) rotate(-14deg) scale(.8)}to{opacity:1;transform:none}}
+@keyframes flipIn{from{opacity:0;transform:rotateY(-90deg) scale(.9)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes dlgIn{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}}
+@keyframes sealSpin{0%{transform:rotateY(90deg) scale(.8)}60%{transform:rotateY(-10deg) scale(1.04)}100%{transform:rotateY(0) scale(1)}}
+
+/* ---------- responsivo ---------- */
+@media(max-width:900px){
+  .manual-grid{grid-template-columns:1fr;gap:36px}
+  .study{grid-template-columns:130px 1fr;gap:20px;padding:20px}
+  .tabletop.mandala{grid-template-columns:repeat(4,minmax(0,100px))}
+}
+@media(max-width:700px){
+  :root{--nav-h:58px}
+  .wrap{padding:0 18px}
+  .navlinks{gap:0}
+  .navlinks a{padding:8px 7px;font-size:12.5px;letter-spacing:0}
+  .navlinks a::after{left:7px;right:7px}
+  .brand .bt{display:none}
+  .scroll-cue{display:none}
+  .hero::before{background:linear-gradient(0deg,var(--base) 0%,rgba(14,8,11,.7) 45%,rgba(14,8,11,.55) 100%)}
+  .hero-bg{background-position:75% center}
+  .stats{gap:22px}
+  .section{padding:80px 0 50px}
+  .study{grid-template-columns:1fr;text-align:left}
+  .study .art{width:120px}
+  .controls{grid-template-columns:1fr;position:static}
+  .result-grid{grid-template-columns:1fr}
+  .catalog{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:12px}
+  .cat .nm{font-size:15px}
+  .slot{width:min(23vw,86px)}
+  .tabletop.grid9,.tabletop.cross{grid-template-columns:repeat(3,min(23vw,86px))}
+  .tabletop.mandala{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tabletop.mandala .slot{width:auto}
+  .tabletop.real{grid-template-columns:repeat(9,minmax(58px,1fr));justify-content:start;overflow-x:auto;padding:20px 10px}
+  .real-scroll-help.visible{display:block;font-size:14px}
+  .tabletop{padding:30px 12px}
+  .dlg-scroll{padding:22px 18px 4px}
+  .dlg-head{grid-template-columns:1fr;gap:14px}
+  .dlg-foot{padding:10px 14px}
+  .dlg-foot .btn{flex:1 0 auto;min-height:44px;text-align:center}
+  .dlg-cards .art{width:78px}
+  .two{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:24px}
+  .footer-mark{width:52px;height:52px;font-size:30px}
+  .footer-bottom{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero-bg{translate:none!important}
+  [data-reveal],.cat{opacity:1!important;transform:none!important;filter:none!important}
+  .hero h1 .w{opacity:1;transform:none;filter:none}
+  .divider path,.divider circle{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav" id="nav" aria-label="Seções">
+  <div class="wrap">
+    <a class="brand" href="#inicio" data-go aria-label="Entre Cartas, início">☾<span class="bt"> ENTRE <span>CARTAS</span></span></a>
+    <div class="navlinks">
+      <a href="#manual" data-go>Manual</a>
+      <a href="#cartas" data-go>As 36 cartas</a>
+      <a href="#combinacoes" data-go>Combinações</a>
+      <a href="#tiragens" data-go>Tiragens</a>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+
+<header class="hero" id="inicio" data-title="Entre Cartas">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="flame"></div><div class="flame b"></div>
+  <canvas id="dust"></canvas>
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="eyebrow" data-reveal>Manual do Petit Lenormand</div>
+      <h1 id="heroTitle" tabindex="-1">A linguagem <em>entre</em> as cartas.</h1>
+      <p class="lead" data-reveal style="--d:.9s">Um caminho visual pelo baralho cigano. Estude os 36 símbolos, explore as tiragens e descubra como cada carta ganha um novo sentido ao lado das outras.</p>
+      <div class="hero-actions" data-reveal style="--d:1.1s">
+        <a class="btn primary" href="#combinacoes" data-go>Explorar as combinações ✦</a>
+        <a class="btn" href="#tiragens" data-go>Abrir a mesa</a>
+      </div>
+      <div class="stats" data-reveal style="--d:1.3s">
+        <div class="stat"><b>36</b><span>cartas</span></div>
+        <div class="stat"><b>630</b><span>pares distintos</span></div>
+        <div class="stat"><b>1.260</b><span>leituras por ordem</span></div>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#manual" data-go>Role<i></i></a>
+</header>
+
+<div class="divider"><svg viewBox="0 0 560 40" aria-hidden="true"><path d="M0 20 H240"/><path d="M320 20 H560"/><circle cx="280" cy="20" r="14"/><path class="moon" d="M284 9 a11 11 0 1 0 0 22 a8.5 8.5 0 1 1 0-22z"/><path d="M252 20 l-6 -4 l-6 4 l6 4z"/><path d="M308 20 l6 -4 l6 4 l-6 4z"/></svg></div>
+
+<section class="section" id="manual" data-title="O Manual">
+  <div class="wrap manual-grid">
+    <div class="manual-text">
+      <div class="section-head" style="margin-bottom:10px">
+        <div class="eyebrow" data-reveal>O símbolo encontra o contexto</div>
+        <h2 data-reveal style="--d:.1s">Aprenda a ler relações</h2>
+      </div>
+      <p data-reveal style="--d:.2s">O Petit Lenormand reúne 36 símbolos do cotidiano — uma casa, uma chave, um navio, uma nuvem. Sua origem é associada ao <em>Jogo da Esperança</em>, publicado na Alemanha no fim do século XVIII. Cada carta é uma palavra; a leitura nasce quando as palavras formam frases.</p>
+      <ol class="steps">
+        <li data-reveal style="--d:.3s"><div><h3>A primeira carta é o assunto</h3><p>Ela diz <em>do que</em> se trata: uma notícia, uma relação, um projeto, uma pessoa.</p></div></li>
+        <li data-reveal style="--d:.42s"><div><h3>A segunda carta dá o tom</h3><p>Ela mostra <em>como</em> esse assunto se apresenta: rápido, bloqueado, feliz, incerto.</p></div></li>
+        <li data-reveal style="--d:.54s"><div><h3>A pergunta define o cenário</h3><p>Afetos, trabalho ou caminho pessoal: o mesmo par fala de modos diferentes em cada área.</p></div></li>
+      </ol>
+      <p class="note" data-reveal style="--d:.6s">Este manual é uma ferramenta de estudo e reflexão simbólica — não uma comprovação de fatos nem uma previsão garantida.</p>
+    </div>
+    <figure class="frame" data-reveal style="--d:.25s;margin:0">
+      <div class="pic"><img src="assets/grimorio.jpg" alt="Livro antigo aberto com cartas, vela acesa, lírios, trevo, chave e anel sobre veludo" loading="lazy"></div>
+      <figcaption>Cada objeto, um símbolo.<br>Cada encontro, uma frase.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="divider"><svg viewBox="0 0 560 40" aria-hidden="true"><path d="M0 20 H240"/><path d="M320 20 H560"/><circle cx="280" cy="20" r="14"/><path class="moon" d="M284 9 a11 11 0 1 0 0 22 a8.5 8.5 0 1 1 0-22z"/><path d="M252 20 l-6 -4 l-6 4 l6 4z"/><path d="M308 20 l6 -4 l6 4 l-6 4z"/></svg></div>
+
+<section class="section" id="cartas" data-title="As 36 cartas">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-reveal>O baralho</div>
+      <h2 data-reveal style="--d:.1s">Conheça as 36 cartas</h2>
+      <p data-reveal style="--d:.2s">Toque em uma carta para abrir sua essência e as 35 combinações que ela forma com as demais.</p>
+    </div>
+    <div class="catalog" id="catalog"></div>
+  </div>
+</section>
+
+<div class="divider"><svg viewBox="0 0 560 40" aria-hidden="true"><path d="M0 20 H240"/><path d="M320 20 H560"/><circle cx="280" cy="20" r="14"/><path class="moon" d="M284 9 a11 11 0 1 0 0 22 a8.5 8.5 0 1 1 0-22z"/><path d="M252 20 l-6 -4 l-6 4 l6 4z"/><path d="M308 20 l6 -4 l6 4 l-6 4z"/></svg></div>
+
+<section class="section combos" id="combinacoes" data-title="Combinações">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-reveal>Biblioteca de estudo</div>
+      <h2 data-reveal style="--d:.1s">Combinações de cartas</h2>
+      <p data-reveal style="--d:.2s">Escolha a carta que abre a leitura e experimente juntá-la a outra. Ao inverter o par, você muda o assunto principal e pode comparar como cada carta dá sentido à outra.</p>
+    </div>
+    <div class="study" id="study" data-reveal style="--d:.25s"></div>
+    <div class="controls">
+      <div><label for="base">Carta principal</label><select id="base"></select></div>
+      <div><label for="filter">Buscar carta ou tema</label><input type="search" id="filter" placeholder="Ex.: Anel, trabalho, mudança, 25" autocomplete="off"></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="result-grid" id="results"></div>
+  </div>
+</section>
+
+<div class="divider"><svg viewBox="0 0 560 40" aria-hidden="true"><path d="M0 20 H240"/><path d="M320 20 H560"/><circle cx="280" cy="20" r="14"/><path class="moon" d="M284 9 a11 11 0 1 0 0 22 a8.5 8.5 0 1 1 0-22z"/><path d="M252 20 l-6 -4 l-6 4 l6 4z"/><path d="M308 20 l6 -4 l6 4 l-6 4z"/></svg></div>
+
+<section class="section" id="tiragens" data-title="A Mesa">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-reveal>Mesa de prática</div>
+      <h2 data-reveal style="--d:.1s">Explore as tiragens</h2>
+      <p data-reveal style="--d:.2s">Escolha um método, embaralhe e vire as cartas uma a uma. Os pares vizinhos aparecem abaixo da mesa — toque em um deles para ler a interpretação completa.</p>
+    </div>
+    <div class="methods" id="methods" data-reveal style="--d:.3s"></div>
+    <p class="method-desc" id="methodDesc"></p>
+    <div class="draw-actions">
+      <button class="btn primary" id="draw" type="button">Embaralhar e dar as cartas</button>
+      <button class="btn" id="reveal" type="button">Revelar todas</button>
+      <button class="btn" id="reset" type="button">Limpar mesa</button>
+    </div>
+    <p class="real-scroll-help" id="realScrollHelp">Deslize a mesa para os lados para ver as nove cartas de cada linha.</p>
+    <div class="tabletop" id="table" data-reveal style="--d:.2s"></div>
+    <div class="draw-pairs" id="drawPairs"></div>
+  </div>
+</section>
+
+<footer class="site-footer" id="rodape">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-fan" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div>
+          <h2>Entre Cartas</h2>
+          <p>Manual visual do Petit Lenormand</p>
+          <p class="footer-quote">“Cada carta é uma palavra; a leitura nasce quando as palavras formam frases.”</p>
+        </div>
+      </div>
+      <nav aria-label="Navegação do rodapé">
+        <ul class="footer-links">
+          <li><a href="#manual" data-go>Manual <span aria-hidden="true">→</span></a></li>
+          <li><a href="#cartas" data-go>As 36 cartas <span aria-hidden="true">→</span></a></li>
+          <li><a href="#combinacoes" data-go>Combinações <span aria-hidden="true">→</span></a></li>
+          <li><a href="#tiragens" data-go>Tiragens <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>36 cartas · 630 combinações · 6 tiragens<br><small>As leituras são exercícios de reflexão simbólica, não previsões garantidas.</small></p>
+      <a class="btn footer-top" href="#inicio" data-go><span aria-hidden="true">↑</span> Voltar ao início</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg">
+    <button class="dlg-x" type="button" id="dlgClose" aria-label="Fechar">×</button>
+    <div class="dlg-scroll">
+      <div class="dlg-head">
+        <div class="dlg-cards" id="dlgCards"></div>
+        <div>
+          <h2 id="dlgTitle" aria-live="polite"></h2>
+          <p class="rd" id="dlgReading"></p>
+          <span id="dlgTone"></span>
+        </div>
+      </div>
+      <div class="dlg-body" id="dlgBody"></div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn primary" type="button" id="dlgSwap">Inverter ordem ↔</button>
+      <button class="btn" type="button" id="dlgStudy">Estudar a primeira carta</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="veil" id="veil" aria-hidden="true">
+  <div class="half l"></div><div class="half r"></div>
+  <div class="seal"><div class="vcard"></div><div class="vlabel" id="veilLabel"></div></div>
+</div>
+
+<script id="data" type="application/json">{"cards":[{"id":1,"name":"Cavaleiro","meaning":"notícias, chegada e movimento"},{"id":2,"name":"Trevo","meaning":"oportunidades breves e pequenos alívios"},{"id":3,"name":"Navio","meaning":"distância, viagens e expansão"},{"id":4,"name":"Casa","meaning":"lar, família e segurança"},{"id":5,"name":"Árvore","meaning":"raízes, desenvolvimento gradual e bem-estar"},{"id":6,"name":"Nuvens","meaning":"incerteza e falta de clareza"},{"id":7,"name":"Cobra","meaning":"complexidade, desejo e caminhos indiretos"},{"id":8,"name":"Caixão","meaning":"encerramento, pausa e transformação"},{"id":9,"name":"Buquê","meaning":"gentileza, presentes e alegria"},{"id":10,"name":"Foice","meaning":"cortes, decisões rápidas e limites"},{"id":11,"name":"Chicote","meaning":"repetição, tensão e prática"},{"id":12,"name":"Pássaros","meaning":"conversas, trocas e inquietação"},{"id":13,"name":"Criança","meaning":"início, simplicidade e novidade"},{"id":14,"name":"Raposa","meaning":"estratégia, cautela e trabalho"},{"id":15,"name":"Urso","meaning":"proteção, poder e recursos"},{"id":16,"name":"Estrelas","meaning":"orientação, esperança e objetivos"},{"id":17,"name":"Cegonha","meaning":"mudança, renovação e transição"},{"id":18,"name":"Cão","meaning":"amizade, lealdade e apoio"},{"id":19,"name":"Torre","meaning":"instituições, autonomia e distância"},{"id":20,"name":"Jardim","meaning":"vida social, público e redes"},{"id":21,"name":"Montanha","meaning":"obstáculos, atrasos e resistência"},{"id":22,"name":"Caminhos","meaning":"alternativas, escolhas e decisões"},{"id":23,"name":"Ratos","meaning":"desgaste, perdas e preocupação"},{"id":24,"name":"Coração","meaning":"afeto, desejo e entusiasmo"},{"id":25,"name":"Anel","meaning":"compromissos, acordos e ciclos"},{"id":26,"name":"Livro","meaning":"conhecimento, estudo e assuntos reservados"},{"id":27,"name":"Carta","meaning":"mensagens, registros e documentos"},{"id":28,"name":"Homem","meaning":"a pessoa indicada pelo significador Homem"},{"id":29,"name":"Mulher","meaning":"a pessoa indicada pelo significador Mulher"},{"id":30,"name":"Lírios","meaning":"paz, maturidade e conciliação"},{"id":31,"name":"Sol","meaning":"clareza, êxito e vitalidade"},{"id":32,"name":"Lua","meaning":"emoção, criatividade e reconhecimento"},{"id":33,"name":"Chave","meaning":"soluções, acesso e pontos decisivos"},{"id":34,"name":"Peixes","meaning":"recursos, dinheiro e circulação"},{"id":35,"name":"Âncora","meaning":"estabilidade, permanência e trabalho"},{"id":36,"name":"Cruz","meaning":"responsabilidades, provações e sentido"}],"pairs":[{"a":1,"b":2,"reading":"Notícia de uma oportunidade"},{"a":1,"b":3,"reading":"Notícia de longe ou partida próxima"},{"a":1,"b":4,"reading":"Visita ou notícia familiar"},{"a":1,"b":5,"reading":"Notícia sobre crescimento ou bem-estar"},{"a":1,"b":6,"reading":"Informação confusa ou contraditória"},{"a":1,"b":7,"reading":"Mensagem que pede cautela"},{"a":1,"b":8,"reading":"Notícia de encerramento"},{"a":1,"b":9,"reading":"Convite agradável"},{"a":1,"b":10,"reading":"Notícia abrupta ou corte inesperado"},{"a":1,"b":11,"reading":"Mensagem que gera discussão"},{"a":1,"b":12,"reading":"Conversas e mensagens em movimento"},{"a":1,"b":13,"reading":"Notícia de um começo"},{"a":1,"b":14,"reading":"Informação que merece verificação"},{"a":1,"b":15,"reading":"Notícia de uma autoridade ou apoio"},{"a":1,"b":16,"reading":"Mensagem inspiradora ou orientação"},{"a":1,"b":17,"reading":"Notícia de mudança"},{"a":1,"b":18,"reading":"Contato de um amigo"},{"a":1,"b":19,"reading":"Comunicado institucional"},{"a":1,"b":20,"reading":"Convite para evento"},{"a":1,"b":21,"reading":"Notícia atrasada ou bloqueada"},{"a":1,"b":22,"reading":"Mensagem que abre alternativas"},{"a":1,"b":23,"reading":"Notícia de perda ou desgaste"},{"a":1,"b":24,"reading":"Mensagem carinhosa"},{"a":1,"b":25,"reading":"Proposta de compromisso"},{"a":1,"b":26,"reading":"Informação reservada ou estudo"},{"a":1,"b":27,"reading":"Correspondência chegando"},{"a":1,"b":28,"reading":"Notícia de ou sobre um homem"},{"a":1,"b":29,"reading":"Notícia de ou sobre uma mulher"},{"a":1,"b":30,"reading":"Notícia conciliadora"},{"a":1,"b":31,"reading":"Notícia animadora ou êxito"},{"a":1,"b":32,"reading":"Notícia que toca as emoções"},{"a":1,"b":33,"reading":"Informação decisiva"},{"a":1,"b":34,"reading":"Notícia de dinheiro ou negócios"},{"a":1,"b":35,"reading":"Notícia profissional ou de estabilidade"},{"a":1,"b":36,"reading":"Notícia sobre responsabilidade ou provação"},{"a":2,"b":3,"reading":"Viagem favorecida por uma chance"},{"a":2,"b":4,"reading":"Pequena alegria familiar"},{"a":2,"b":5,"reading":"Chance de recuperação ou crescimento"},{"a":2,"b":6,"reading":"Oportunidade incerta"},{"a":2,"b":7,"reading":"Oportunidade que exige discernimento"},{"a":2,"b":8,"reading":"Chance que se encerra"},{"a":2,"b":9,"reading":"Surpresa agradável"},{"a":2,"b":10,"reading":"Chance interrompida subitamente"},{"a":2,"b":11,"reading":"Oportunidade em meio a atritos"},{"a":2,"b":12,"reading":"Conversa casual promissora"},{"a":2,"b":13,"reading":"Pequeno começo promissor"},{"a":2,"b":14,"reading":"Chance que exige estratégia"},{"a":2,"b":15,"reading":"Chance com apoio de alguém influente"},{"a":2,"b":16,"reading":"Oportunidade alinhada a um objetivo"},{"a":2,"b":17,"reading":"Mudança favorecida pela sorte"},{"a":2,"b":18,"reading":"Ajuda amistosa oportuna"},{"a":2,"b":19,"reading":"Chance em instituição ou de autonomia"},{"a":2,"b":20,"reading":"Encontro social fortuito"},{"a":2,"b":21,"reading":"Chance diante de obstáculo"},{"a":2,"b":22,"reading":"Alternativa inesperada"},{"a":2,"b":23,"reading":"Oportunidade que se desgasta"},{"a":2,"b":24,"reading":"Pequena alegria afetiva"},{"a":2,"b":25,"reading":"Acordo vantajoso ou breve"},{"a":2,"b":26,"reading":"Oportunidade ainda desconhecida"},{"a":2,"b":27,"reading":"Mensagem com boa oportunidade"},{"a":2,"b":28,"reading":"Homem associado a uma chance"},{"a":2,"b":29,"reading":"Mulher associada a uma chance"},{"a":2,"b":30,"reading":"Momento de paz e prazer"},{"a":2,"b":31,"reading":"Pequeno sucesso"},{"a":2,"b":32,"reading":"Alegria emocional passageira"},{"a":2,"b":33,"reading":"Chance de encontrar uma solução"},{"a":2,"b":34,"reading":"Ganho pontual"},{"a":2,"b":35,"reading":"Oportunidade de firmar-se"},{"a":2,"b":36,"reading":"Alívio temporário diante de um peso"},{"a":3,"b":4,"reading":"Viagem familiar ou mudança de lar"},{"a":3,"b":5,"reading":"Crescimento gradual ou jornada de bem-estar"},{"a":3,"b":6,"reading":"Viagem incerta ou rumo nebuloso"},{"a":3,"b":7,"reading":"Percurso indireto ou complicado"},{"a":3,"b":8,"reading":"Fim de uma jornada"},{"a":3,"b":9,"reading":"Viagem agradável ou presente de longe"},{"a":3,"b":10,"reading":"Interrupção de viagem ou afastamento súbito"},{"a":3,"b":11,"reading":"Conflito à distância"},{"a":3,"b":12,"reading":"Conversas à distância"},{"a":3,"b":13,"reading":"Primeira viagem ou novo horizonte"},{"a":3,"b":14,"reading":"Viagem de trabalho ou estratégia de expansão"},{"a":3,"b":15,"reading":"Expansão com recursos ou proteção"},{"a":3,"b":16,"reading":"Jornada guiada por objetivos"},{"a":3,"b":17,"reading":"Mudança de lugar"},{"a":3,"b":18,"reading":"Amizade à distância"},{"a":3,"b":19,"reading":"Viagem institucional ou busca de independência"},{"a":3,"b":20,"reading":"Passeio ou contatos internacionais"},{"a":3,"b":21,"reading":"Atraso na viagem"},{"a":3,"b":22,"reading":"Escolha de destino"},{"a":3,"b":23,"reading":"Desgaste durante deslocamento"},{"a":3,"b":24,"reading":"Afeto à distância"},{"a":3,"b":25,"reading":"Compromisso à distância ou comercial"},{"a":3,"b":26,"reading":"Estudo de algo distante ou desconhecido"},{"a":3,"b":27,"reading":"Correspondência de longe"},{"a":3,"b":28,"reading":"Homem em viagem ou distante"},{"a":3,"b":29,"reading":"Mulher em viagem ou distante"},{"a":3,"b":30,"reading":"Viagem tranquila"},{"a":3,"b":31,"reading":"Expansão bem-sucedida"},{"a":3,"b":32,"reading":"Jornada emocional ou criativa"},{"a":3,"b":33,"reading":"Caminho para uma solução"},{"a":3,"b":34,"reading":"Comércio ou fluxo internacional"},{"a":3,"b":35,"reading":"Estabilidade apesar da distância"},{"a":3,"b":36,"reading":"Jornada exigente"},{"a":4,"b":5,"reading":"Raízes familiares ou crescimento doméstico"},{"a":4,"b":6,"reading":"Incerteza no lar"},{"a":4,"b":7,"reading":"Tensões ou complexidades familiares"},{"a":4,"b":8,"reading":"Fim de um ciclo doméstico"},{"a":4,"b":9,"reading":"Harmonia ou visita agradável em casa"},{"a":4,"b":10,"reading":"Ruptura na rotina familiar"},{"a":4,"b":11,"reading":"Conflitos domésticos recorrentes"},{"a":4,"b":12,"reading":"Conversas em família"},{"a":4,"b":13,"reading":"Novo membro ou começo no lar"},{"a":4,"b":14,"reading":"Cautela em assuntos domésticos"},{"a":4,"b":15,"reading":"Proteção familiar ou patrimônio"},{"a":4,"b":16,"reading":"Esperança de segurança familiar"},{"a":4,"b":17,"reading":"Mudança de residência"},{"a":4,"b":18,"reading":"Amigo íntimo da família"},{"a":4,"b":19,"reading":"Imóvel institucional ou isolamento doméstico"},{"a":4,"b":20,"reading":"Reunião em casa"},{"a":4,"b":21,"reading":"Obstáculo imobiliário ou familiar"},{"a":4,"b":22,"reading":"Escolha de moradia"},{"a":4,"b":23,"reading":"Desgaste da segurança doméstica"},{"a":4,"b":24,"reading":"Afeto e acolhimento familiar"},{"a":4,"b":25,"reading":"Compromisso familiar ou imobiliário"},{"a":4,"b":26,"reading":"Segredos ou estudo em casa"},{"a":4,"b":27,"reading":"Documento de imóvel ou família"},{"a":4,"b":28,"reading":"Homem ligado ao lar"},{"a":4,"b":29,"reading":"Mulher ligada ao lar"},{"a":4,"b":30,"reading":"Paz doméstica"},{"a":4,"b":31,"reading":"Prosperidade no lar"},{"a":4,"b":32,"reading":"Memórias e emoções familiares"},{"a":4,"b":33,"reading":"Solução doméstica ou acesso a imóvel"},{"a":4,"b":34,"reading":"Finanças familiares ou patrimônio"},{"a":4,"b":35,"reading":"Lar estável"},{"a":4,"b":36,"reading":"Responsabilidade familiar"},{"a":5,"b":6,"reading":"Incerteza sobre crescimento ou vitalidade"},{"a":5,"b":7,"reading":"Desenvolvimento sinuoso ou lento"},{"a":5,"b":8,"reading":"Encerramento de um processo prolongado"},{"a":5,"b":9,"reading":"Bem-estar e recuperação simbólica"},{"a":5,"b":10,"reading":"Interrupção brusca de um processo"},{"a":5,"b":11,"reading":"Tensão que se repete ao longo do tempo"},{"a":5,"b":12,"reading":"Preocupação persistente"},{"a":5,"b":13,"reading":"Crescimento de um novo projeto"},{"a":5,"b":14,"reading":"Rotina que exige observação"},{"a":5,"b":15,"reading":"Força e sustentação duradouras"},{"a":5,"b":16,"reading":"Crescimento com propósito"},{"a":5,"b":17,"reading":"Evolução e renovação gradual"},{"a":5,"b":18,"reading":"Amizade de longa data"},{"a":5,"b":19,"reading":"Estrutura duradoura ou recolhimento"},{"a":5,"b":20,"reading":"Rede de apoio e comunidade"},{"a":5,"b":21,"reading":"Crescimento bloqueado"},{"a":5,"b":22,"reading":"Escolha com efeitos de longo prazo"},{"a":5,"b":23,"reading":"Desgaste gradual"},{"a":5,"b":24,"reading":"Vínculo afetivo enraizado"},{"a":5,"b":25,"reading":"Compromisso duradouro"},{"a":5,"b":26,"reading":"Conhecimento aprofundado"},{"a":5,"b":27,"reading":"Registro de histórico ou desenvolvimento"},{"a":5,"b":28,"reading":"Homem ligado a raízes e continuidade"},{"a":5,"b":29,"reading":"Mulher ligada a raízes e continuidade"},{"a":5,"b":30,"reading":"Maturidade e serenidade"},{"a":5,"b":31,"reading":"Vitalidade e crescimento favorável"},{"a":5,"b":32,"reading":"Sensibilidade que se aprofunda"},{"a":5,"b":33,"reading":"Solução de longo prazo"},{"a":5,"b":34,"reading":"Crescimento de recursos"},{"a":5,"b":35,"reading":"Estabilidade consolidada"},{"a":5,"b":36,"reading":"Responsabilidade de longo prazo"},{"a":6,"b":7,"reading":"Ambiguidade e intenções difíceis de ler"},{"a":6,"b":8,"reading":"Fim de uma fase de confusão"},{"a":6,"b":9,"reading":"Alívio ou gentileza em meio à dúvida"},{"a":6,"b":10,"reading":"Decisão abrupta sob incerteza"},{"a":6,"b":11,"reading":"Discussões e mal-entendidos"},{"a":6,"b":12,"reading":"Ansiedade e ruído na comunicação"},{"a":6,"b":13,"reading":"Incerteza diante de algo novo"},{"a":6,"b":14,"reading":"Informação que pede verificação"},{"a":6,"b":15,"reading":"Dúvida sobre apoio ou poder"},{"a":6,"b":16,"reading":"Orientação em meio à confusão"},{"a":6,"b":17,"reading":"Mudança de rumo incerta"},{"a":6,"b":18,"reading":"Incerteza em uma amizade"},{"a":6,"b":19,"reading":"Burocracia ou isolamento confuso"},{"a":6,"b":20,"reading":"Ambiente social pouco claro"},{"a":6,"b":21,"reading":"Obstáculo difícil de compreender"},{"a":6,"b":22,"reading":"Indecisão entre alternativas"},{"a":6,"b":23,"reading":"Preocupações que se acumulam"},{"a":6,"b":24,"reading":"Sentimentos ambivalentes"},{"a":6,"b":25,"reading":"Compromisso incerto"},{"a":6,"b":26,"reading":"Questão ainda não esclarecida"},{"a":6,"b":27,"reading":"Mensagem ambígua"},{"a":6,"b":28,"reading":"Homem em situação incerta"},{"a":6,"b":29,"reading":"Mulher em situação incerta"},{"a":6,"b":30,"reading":"Busca de paz em meio à dúvida"},{"a":6,"b":31,"reading":"Clareza após confusão"},{"a":6,"b":32,"reading":"Oscilação emocional ou criativa"},{"a":6,"b":33,"reading":"Esclarecimento de uma questão"},{"a":6,"b":34,"reading":"Incerteza financeira"},{"a":6,"b":35,"reading":"Instabilidade em assunto de trabalho"},{"a":6,"b":36,"reading":"Dúvida que pesa"},{"a":7,"b":8,"reading":"Fim de uma situação complicada"},{"a":7,"b":9,"reading":"Gentileza que pede discernimento"},{"a":7,"b":10,"reading":"Corte de um vínculo complicado"},{"a":7,"b":11,"reading":"Disputas e rivalidade recorrentes"},{"a":7,"b":12,"reading":"Conversas sinuosas ou diplomáticas"},{"a":7,"b":13,"reading":"Início que pede atenção"},{"a":7,"b":14,"reading":"Estratégia complexa e cautelosa"},{"a":7,"b":15,"reading":"Influência ou disputa de poder"},{"a":7,"b":16,"reading":"Plano elaborado para atingir um objetivo"},{"a":7,"b":17,"reading":"Mudança por caminhos indiretos"},{"a":7,"b":18,"reading":"Amizade que pede discernimento"},{"a":7,"b":19,"reading":"Questões complexas com instituições"},{"a":7,"b":20,"reading":"Intrigas ou diplomacia social"},{"a":7,"b":21,"reading":"Complicação que dificulta avanço"},{"a":7,"b":22,"reading":"Escolhas com desdobramentos complexos"},{"a":7,"b":23,"reading":"Desgaste por tensões indiretas"},{"a":7,"b":24,"reading":"Afeto complexo ou desejo"},{"a":7,"b":25,"reading":"Vínculo com condições complicadas"},{"a":7,"b":26,"reading":"Informação reservada ou estratégia oculta"},{"a":7,"b":27,"reading":"Mensagem indireta"},{"a":7,"b":28,"reading":"Homem em situação complexa"},{"a":7,"b":29,"reading":"Mulher em situação complexa"},{"a":7,"b":30,"reading":"Diplomacia e maturidade"},{"a":7,"b":31,"reading":"Clareza sobre uma complicação"},{"a":7,"b":32,"reading":"Emoções intensas ou sedução"},{"a":7,"b":33,"reading":"Solução para um impasse complexo"},{"a":7,"b":34,"reading":"Negócios complexos"},{"a":7,"b":35,"reading":"Tensão persistente no trabalho"},{"a":7,"b":36,"reading":"Situação complexa que exige responsabilidade"},{"a":8,"b":9,"reading":"Alívio ou gesto após encerramento"},{"a":8,"b":10,"reading":"Fim abrupto de uma etapa"},{"a":8,"b":11,"reading":"Encerramento de conflito repetido"},{"a":8,"b":12,"reading":"Conversas sobre despedida"},{"a":8,"b":13,"reading":"Recomeço após encerramento"},{"a":8,"b":14,"reading":"Fim de uma estratégia ou trabalho"},{"a":8,"b":15,"reading":"Fim de uma fase de controle"},{"a":8,"b":16,"reading":"Renovação de esperança após perda"},{"a":8,"b":17,"reading":"Transição após fechamento"},{"a":8,"b":18,"reading":"Fim ou transformação de amizade"},{"a":8,"b":19,"reading":"Fechamento institucional ou recolhimento"},{"a":8,"b":20,"reading":"Retirada de uma vida social"},{"a":8,"b":21,"reading":"Estagnação ou fechamento prolongado"},{"a":8,"b":22,"reading":"Fim de uma opção"},{"a":8,"b":23,"reading":"Esgotamento e necessidade de pausa"},{"a":8,"b":24,"reading":"Fim ou transformação de vínculo afetivo"},{"a":8,"b":25,"reading":"Encerramento de acordo"},{"a":8,"b":26,"reading":"Fechamento de assunto reservado"},{"a":8,"b":27,"reading":"Comunicado de encerramento"},{"a":8,"b":28,"reading":"Homem associado a encerramento"},{"a":8,"b":29,"reading":"Mulher associada a encerramento"},{"a":8,"b":30,"reading":"Descanso e pacificação"},{"a":8,"b":31,"reading":"Recuperação após uma fase difícil"},{"a":8,"b":32,"reading":"Elaboração emocional de uma despedida"},{"a":8,"b":33,"reading":"Resolução pelo encerramento"},{"a":8,"b":34,"reading":"Fim de fluxo financeiro ou negócio"},{"a":8,"b":35,"reading":"Fim de estabilidade ou rotina"},{"a":8,"b":36,"reading":"Encerramento que carrega um peso"},{"a":9,"b":10,"reading":"Surpresa abrupta ou alegria interrompida"},{"a":9,"b":11,"reading":"Gentileza em meio a tensão"},{"a":9,"b":12,"reading":"Convite e conversa agradável"},{"a":9,"b":13,"reading":"Alegria de um novo começo"},{"a":9,"b":14,"reading":"Oferta que pede avaliação"},{"a":9,"b":15,"reading":"Generosidade ou presente importante"},{"a":9,"b":16,"reading":"Inspiração e reconhecimento"},{"a":9,"b":17,"reading":"Mudança agradável"},{"a":9,"b":18,"reading":"Gesto de amizade"},{"a":9,"b":19,"reading":"Reconhecimento formal"},{"a":9,"b":20,"reading":"Festa ou evento social"},{"a":9,"b":21,"reading":"Convite impedido ou adiado"},{"a":9,"b":22,"reading":"Escolha entre propostas agradáveis"},{"a":9,"b":23,"reading":"Alegria que se desgasta"},{"a":9,"b":24,"reading":"Demonstração de carinho"},{"a":9,"b":25,"reading":"Proposta de parceria"},{"a":9,"b":26,"reading":"Surpresa ou talento ainda reservado"},{"a":9,"b":27,"reading":"Convite escrito"},{"a":9,"b":28,"reading":"Homem associado a gentileza"},{"a":9,"b":29,"reading":"Mulher associada a gentileza"},{"a":9,"b":30,"reading":"Prazer sereno"},{"a":9,"b":31,"reading":"Celebração e reconhecimento"},{"a":9,"b":32,"reading":"Apreciação estética ou emocional"},{"a":9,"b":33,"reading":"Oportunidade agradável e decisiva"},{"a":9,"b":34,"reading":"Presente ou ganho"},{"a":9,"b":35,"reading":"Satisfação profissional estável"},{"a":9,"b":36,"reading":"Consolo em período difícil"},{"a":10,"b":11,"reading":"Corte que provoca conflito"},{"a":10,"b":12,"reading":"Conversa interrompida ou resposta incisiva"},{"a":10,"b":13,"reading":"Ruptura seguida de novo começo"},{"a":10,"b":14,"reading":"Decisão estratégica e rápida"},{"a":10,"b":15,"reading":"Limite imposto ao controle ou recursos"},{"a":10,"b":16,"reading":"Corte que redireciona planos"},{"a":10,"b":17,"reading":"Mudança repentina"},{"a":10,"b":18,"reading":"Afastamento de amigo"},{"a":10,"b":19,"reading":"Decisão administrativa ou separação"},{"a":10,"b":20,"reading":"Cancelamento de evento ou exposição súbita"},{"a":10,"b":21,"reading":"Corte diante de bloqueio"},{"a":10,"b":22,"reading":"Decisão urgente entre caminhos"},{"a":10,"b":23,"reading":"Perda súbita ou corte de desperdício"},{"a":10,"b":24,"reading":"Ruptura ou decisão afetiva"},{"a":10,"b":25,"reading":"Rescisão ou decisão contratual"},{"a":10,"b":26,"reading":"Revelação abrupta"},{"a":10,"b":27,"reading":"Comunicado de corte"},{"a":10,"b":28,"reading":"Homem ligado a decisão incisiva"},{"a":10,"b":29,"reading":"Mulher ligada a decisão incisiva"},{"a":10,"b":30,"reading":"Ruptura da tranquilidade"},{"a":10,"b":31,"reading":"Decisão que esclarece"},{"a":10,"b":32,"reading":"Choque emocional"},{"a":10,"b":33,"reading":"Solução por decisão firme"},{"a":10,"b":34,"reading":"Corte de gastos ou renda"},{"a":10,"b":35,"reading":"Ruptura de rotina profissional"},{"a":10,"b":36,"reading":"Decisão difícil com consequências"},{"a":11,"b":12,"reading":"Discussões ou conversas repetidas"},{"a":11,"b":13,"reading":"Aprendizado pela prática ou tensão inicial"},{"a":11,"b":14,"reading":"Conflito estratégico no trabalho"},{"a":11,"b":15,"reading":"Disputa por autoridade"},{"a":11,"b":16,"reading":"Treino e persistência rumo a objetivo"},{"a":11,"b":17,"reading":"Mudança de padrão repetitivo"},{"a":11,"b":18,"reading":"Tensão em amizade"},{"a":11,"b":19,"reading":"Conflitos institucionais"},{"a":11,"b":20,"reading":"Discussão pública"},{"a":11,"b":21,"reading":"Conflito bloqueado ou prolongado"},{"a":11,"b":22,"reading":"Divergência entre alternativas"},{"a":11,"b":23,"reading":"Desgaste por repetição"},{"a":11,"b":24,"reading":"Paixão ou atrito afetivo"},{"a":11,"b":25,"reading":"Conflitos de compromisso"},{"a":11,"b":26,"reading":"Estudo disciplinado ou debate reservado"},{"a":11,"b":27,"reading":"Troca de mensagens conflituosa"},{"a":11,"b":28,"reading":"Homem associado a tensão ou prática"},{"a":11,"b":29,"reading":"Mulher associada a tensão ou prática"},{"a":11,"b":30,"reading":"Tensão entre desejo e serenidade"},{"a":11,"b":31,"reading":"Esforço que produz resultado"},{"a":11,"b":32,"reading":"Oscilação emocional repetida"},{"a":11,"b":33,"reading":"Solução pela prática ou diálogo difícil"},{"a":11,"b":34,"reading":"Disputa por recursos"},{"a":11,"b":35,"reading":"Rotina de trabalho intensa"},{"a":11,"b":36,"reading":"Conflito vivido como fardo"},{"a":12,"b":13,"reading":"Conversa sobre um começo"},{"a":12,"b":14,"reading":"Negociação que pede cautela"},{"a":12,"b":15,"reading":"Conversa com pessoa influente"},{"a":12,"b":16,"reading":"Diálogo que inspira ou orienta"},{"a":12,"b":17,"reading":"Comunicação sobre mudanças"},{"a":12,"b":18,"reading":"Conversa entre amigos"},{"a":12,"b":19,"reading":"Conversa formal ou institucional"},{"a":12,"b":20,"reading":"Networking ou debate público"},{"a":12,"b":21,"reading":"Comunicação bloqueada"},{"a":12,"b":22,"reading":"Discussão de alternativas"},{"a":12,"b":23,"reading":"Preocupação que desgasta"},{"a":12,"b":24,"reading":"Conversa afetiva"},{"a":12,"b":25,"reading":"Negociação de compromisso"},{"a":12,"b":26,"reading":"Conversa reservada ou estudo em dupla"},{"a":12,"b":27,"reading":"Troca de mensagens"},{"a":12,"b":28,"reading":"Homem associado a conversas"},{"a":12,"b":29,"reading":"Mulher associada a conversas"},{"a":12,"b":30,"reading":"Diálogo tranquilo"},{"a":12,"b":31,"reading":"Comunicação esclarecedora"},{"a":12,"b":32,"reading":"Conversa sobre emoções ou reconhecimento"},{"a":12,"b":33,"reading":"Conversa que abre solução"},{"a":12,"b":34,"reading":"Negociação financeira"},{"a":12,"b":35,"reading":"Comunicação de trabalho"},{"a":12,"b":36,"reading":"Conversa difícil ou preocupação pesada"},{"a":13,"b":14,"reading":"Começo que pede estratégia"},{"a":13,"b":15,"reading":"Novo projeto protegido ou apoiado"},{"a":13,"b":16,"reading":"Esperança em novo começo"},{"a":13,"b":17,"reading":"Renovação ou mudança inicial"},{"a":13,"b":18,"reading":"Nova amizade"},{"a":13,"b":19,"reading":"Nova etapa institucional"},{"a":13,"b":20,"reading":"Novo círculo social"},{"a":13,"b":21,"reading":"Obstáculo inicial"},{"a":13,"b":22,"reading":"Escolha de um novo caminho"},{"a":13,"b":23,"reading":"Pequeno começo ameaçado pelo desgaste"},{"a":13,"b":24,"reading":"Afeto novo ou espontâneo"},{"a":13,"b":25,"reading":"Novo compromisso"},{"a":13,"b":26,"reading":"Aprendizado inicial"},{"a":13,"b":27,"reading":"Mensagem sobre novidade"},{"a":13,"b":28,"reading":"Homem ligado a um começo"},{"a":13,"b":29,"reading":"Mulher ligada a um começo"},{"a":13,"b":30,"reading":"Inocência e maturidade em contraste"},{"a":13,"b":31,"reading":"Novo começo promissor"},{"a":13,"b":32,"reading":"Sensibilidade criativa emergente"},{"a":13,"b":33,"reading":"Solução simples ou nova"},{"a":13,"b":34,"reading":"Novo fluxo de recursos"},{"a":13,"b":35,"reading":"Início profissional"},{"a":13,"b":36,"reading":"Responsabilidade nova"},{"a":14,"b":15,"reading":"Estratégia de poder ou proteção"},{"a":14,"b":16,"reading":"Plano de trabalho alinhado a objetivo"},{"a":14,"b":17,"reading":"Adaptação estratégica"},{"a":14,"b":18,"reading":"Amizade que pede atenção a interesses"},{"a":14,"b":19,"reading":"Estratégia em ambiente institucional"},{"a":14,"b":20,"reading":"Rede profissional ou reputação a avaliar"},{"a":14,"b":21,"reading":"Obstáculo que exige estratégia"},{"a":14,"b":22,"reading":"Escolha pragmática"},{"a":14,"b":23,"reading":"Desgaste por excesso de vigilância"},{"a":14,"b":24,"reading":"Afeto e autoproteção"},{"a":14,"b":25,"reading":"Acordo que pede leitura cuidadosa"},{"a":14,"b":26,"reading":"Investigação ou conhecimento estratégico"},{"a":14,"b":27,"reading":"Documento que pede conferência"},{"a":14,"b":28,"reading":"Homem associado a estratégia"},{"a":14,"b":29,"reading":"Mulher associada a estratégia"},{"a":14,"b":30,"reading":"Prudência e experiência"},{"a":14,"b":31,"reading":"Estratégia que traz clareza ou êxito"},{"a":14,"b":32,"reading":"Reconhecimento profissional ou insegurança"},{"a":14,"b":33,"reading":"Solução engenhosa"},{"a":14,"b":34,"reading":"Gestão estratégica de dinheiro"},{"a":14,"b":35,"reading":"Trabalho e segurança profissional"},{"a":14,"b":36,"reading":"Responsabilidade profissional exigente"},{"a":15,"b":16,"reading":"Apoio forte a planos"},{"a":15,"b":17,"reading":"Mudança de poder ou recursos"},{"a":15,"b":18,"reading":"Amizade protetora"},{"a":15,"b":19,"reading":"Autoridade institucional"},{"a":15,"b":20,"reading":"Influência em grupo"},{"a":15,"b":21,"reading":"Poder ou proteção bloqueados"},{"a":15,"b":22,"reading":"Decisão sobre recursos ou liderança"},{"a":15,"b":23,"reading":"Desgaste de poder ou patrimônio"},{"a":15,"b":24,"reading":"Afeto protetor ou controle"},{"a":15,"b":25,"reading":"Compromisso sob influência forte"},{"a":15,"b":26,"reading":"Conhecimento reservado de autoridade"},{"a":15,"b":27,"reading":"Documento financeiro ou de autoridade"},{"a":15,"b":28,"reading":"Homem associado a proteção ou poder"},{"a":15,"b":29,"reading":"Mulher associada a proteção ou poder"},{"a":15,"b":30,"reading":"Autoridade madura"},{"a":15,"b":31,"reading":"Força e êxito"},{"a":15,"b":32,"reading":"Reconhecimento e influência"},{"a":15,"b":33,"reading":"Apoio decisivo"},{"a":15,"b":34,"reading":"Patrimônio ou gestão financeira"},{"a":15,"b":35,"reading":"Segurança material ou profissional"},{"a":15,"b":36,"reading":"Peso de liderança"},{"a":16,"b":17,"reading":"Mudança orientada por propósito"},{"a":16,"b":18,"reading":"Amizade inspiradora"},{"a":16,"b":19,"reading":"Ambição institucional ou autonomia"},{"a":16,"b":20,"reading":"Visibilidade e rede de contatos"},{"a":16,"b":21,"reading":"Planos que encontram bloqueio"},{"a":16,"b":22,"reading":"Escolha guiada por objetivo"},{"a":16,"b":23,"reading":"Esperança que se desgasta"},{"a":16,"b":24,"reading":"Ideal afetivo"},{"a":16,"b":25,"reading":"Compromisso com propósito"},{"a":16,"b":26,"reading":"Estudo ou descoberta inspiradora"},{"a":16,"b":27,"reading":"Mensagem orientadora"},{"a":16,"b":28,"reading":"Homem ligado a planos"},{"a":16,"b":29,"reading":"Mulher ligada a planos"},{"a":16,"b":30,"reading":"Esperança serena"},{"a":16,"b":31,"reading":"Clareza e realização"},{"a":16,"b":32,"reading":"Inspiração e criatividade"},{"a":16,"b":33,"reading":"Orientação decisiva"},{"a":16,"b":34,"reading":"Objetivos financeiros"},{"a":16,"b":35,"reading":"Propósito profissional duradouro"},{"a":16,"b":36,"reading":"Fé ou sentido diante de dificuldade"},{"a":17,"b":18,"reading":"Mudança em amizade"},{"a":17,"b":19,"reading":"Mudança institucional ou independência"},{"a":17,"b":20,"reading":"Novo ambiente social"},{"a":17,"b":21,"reading":"Mudança atrasada ou impedida"},{"a":17,"b":22,"reading":"Escolha de transformação"},{"a":17,"b":23,"reading":"Mudança que gera desgaste"},{"a":17,"b":24,"reading":"Renovação afetiva"},{"a":17,"b":25,"reading":"Mudança de compromisso"},{"a":17,"b":26,"reading":"Mudança ainda reservada"},{"a":17,"b":27,"reading":"Comunicado de mudança"},{"a":17,"b":28,"reading":"Homem em transformação"},{"a":17,"b":29,"reading":"Mulher em transformação"},{"a":17,"b":30,"reading":"Mudança rumo à paz"},{"a":17,"b":31,"reading":"Mudança favorável"},{"a":17,"b":32,"reading":"Renovação emocional"},{"a":17,"b":33,"reading":"Mudança que abre caminho"},{"a":17,"b":34,"reading":"Alteração de renda ou negócios"},{"a":17,"b":35,"reading":"Transição profissional ou de estabilidade"},{"a":17,"b":36,"reading":"Mudança que exige responsabilidade"},{"a":18,"b":19,"reading":"Amizade à distância ou formal"},{"a":18,"b":20,"reading":"Amizade em grupo"},{"a":18,"b":21,"reading":"Amizade que enfrenta impedimento"},{"a":18,"b":22,"reading":"Escolha sobre apoio ou amizade"},{"a":18,"b":23,"reading":"Desgaste da confiança"},{"a":18,"b":24,"reading":"Afeto leal"},{"a":18,"b":25,"reading":"Parceria de confiança"},{"a":18,"b":26,"reading":"Amizade reservada ou estudo com apoio"},{"a":18,"b":27,"reading":"Mensagem de amigo"},{"a":18,"b":28,"reading":"Homem associado a amizade ou apoio"},{"a":18,"b":29,"reading":"Mulher associada a amizade ou apoio"},{"a":18,"b":30,"reading":"Amizade madura"},{"a":18,"b":31,"reading":"Apoio que favorece êxito"},{"a":18,"b":32,"reading":"Reconhecimento de amizade"},{"a":18,"b":33,"reading":"Ajuda decisiva"},{"a":18,"b":34,"reading":"Apoio em questões financeiras"},{"a":18,"b":35,"reading":"Lealdade profissional"},{"a":18,"b":36,"reading":"Apoio durante dificuldade"},{"a":19,"b":20,"reading":"Instituição e espaço público"},{"a":19,"b":21,"reading":"Barreira institucional ou isolamento"},{"a":19,"b":22,"reading":"Escolha administrativa ou de autonomia"},{"a":19,"b":23,"reading":"Desgaste burocrático ou solidão"},{"a":19,"b":24,"reading":"Afeto com distanciamento"},{"a":19,"b":25,"reading":"Contrato formal"},{"a":19,"b":26,"reading":"Arquivo ou estudo institucional"},{"a":19,"b":27,"reading":"Documento oficial"},{"a":19,"b":28,"reading":"Homem ligado a instituição ou autonomia"},{"a":19,"b":29,"reading":"Mulher ligada a instituição ou autonomia"},{"a":19,"b":30,"reading":"Autoridade serena ou recolhimento"},{"a":19,"b":31,"reading":"Reconhecimento institucional"},{"a":19,"b":32,"reading":"Reputação oficial ou reflexão solitária"},{"a":19,"b":33,"reading":"Acesso ou solução institucional"},{"a":19,"b":34,"reading":"Instituição financeira"},{"a":19,"b":35,"reading":"Estabilidade institucional ou carreira"},{"a":19,"b":36,"reading":"Obrigação institucional"},{"a":20,"b":21,"reading":"Evento impedido ou exclusão social"},{"a":20,"b":22,"reading":"Escolha de grupo ou ambiente"},{"a":20,"b":23,"reading":"Desgaste da exposição social"},{"a":20,"b":24,"reading":"Afeto em ambiente social"},{"a":20,"b":25,"reading":"Parceria pública ou evento de compromisso"},{"a":20,"b":26,"reading":"Conhecimento compartilhado ou grupo reservado"},{"a":20,"b":27,"reading":"Convite público"},{"a":20,"b":28,"reading":"Homem ligado à vida social"},{"a":20,"b":29,"reading":"Mulher ligada à vida social"},{"a":20,"b":30,"reading":"Convívio harmonioso"},{"a":20,"b":31,"reading":"Visibilidade e êxito público"},{"a":20,"b":32,"reading":"Reconhecimento social ou artístico"},{"a":20,"b":33,"reading":"Contato social decisivo"},{"a":20,"b":34,"reading":"Rede de negócios"},{"a":20,"b":35,"reading":"Rede profissional estável"},{"a":20,"b":36,"reading":"Responsabilidade perante comunidade"},{"a":21,"b":22,"reading":"Impasse entre alternativas"},{"a":21,"b":23,"reading":"Desgaste por impedimento prolongado"},{"a":21,"b":24,"reading":"Barreira afetiva"},{"a":21,"b":25,"reading":"Compromisso bloqueado ou adiado"},{"a":21,"b":26,"reading":"Dificuldade de acesso a informação"},{"a":21,"b":27,"reading":"Comunicado atrasado"},{"a":21,"b":28,"reading":"Homem associado a impedimento"},{"a":21,"b":29,"reading":"Mulher associada a impedimento"},{"a":21,"b":30,"reading":"Paciência diante de obstáculo"},{"a":21,"b":31,"reading":"Superação ou clareza sobre bloqueio"},{"a":21,"b":32,"reading":"Bloqueio emocional ou criativo"},{"a":21,"b":33,"reading":"Solução para um obstáculo"},{"a":21,"b":34,"reading":"Fluxo financeiro bloqueado"},{"a":21,"b":35,"reading":"Estagnação profissional"},{"a":21,"b":36,"reading":"Obstáculo pesado ou persistente"},{"a":22,"b":23,"reading":"Escolha que gera desgaste"},{"a":22,"b":24,"reading":"Escolha afetiva"},{"a":22,"b":25,"reading":"Decisão sobre compromisso"},{"a":22,"b":26,"reading":"Alternativa ainda desconhecida"},{"a":22,"b":27,"reading":"Mensagem que apresenta opções"},{"a":22,"b":28,"reading":"Homem diante de escolha"},{"a":22,"b":29,"reading":"Mulher diante de escolha"},{"a":22,"b":30,"reading":"Escolha pela conciliação"},{"a":22,"b":31,"reading":"Decisão esclarecida"},{"a":22,"b":32,"reading":"Escolha emocional ou criativa"},{"a":22,"b":33,"reading":"Alternativa decisiva"},{"a":22,"b":34,"reading":"Escolha financeira"},{"a":22,"b":35,"reading":"Decisão de carreira ou estabilidade"},{"a":22,"b":36,"reading":"Escolha que implica responsabilidade"},{"a":23,"b":24,"reading":"Desgaste afetivo"},{"a":23,"b":25,"reading":"Compromisso desgastado"},{"a":23,"b":26,"reading":"Informação perdida ou preocupação reservada"},{"a":23,"b":27,"reading":"Mensagem extraviada ou preocupante"},{"a":23,"b":28,"reading":"Homem ligado a desgaste"},{"a":23,"b":29,"reading":"Mulher ligada a desgaste"},{"a":23,"b":30,"reading":"Tranquilidade corroída"},{"a":23,"b":31,"reading":"Energia em recuperação ou sucesso ameaçado"},{"a":23,"b":32,"reading":"Ansiedade emocional"},{"a":23,"b":33,"reading":"Solução para perdas ou desperdícios"},{"a":23,"b":34,"reading":"Perda financeira ou gastos"},{"a":23,"b":35,"reading":"Desgaste no trabalho"},{"a":23,"b":36,"reading":"Esgotamento por responsabilidades"},{"a":24,"b":25,"reading":"Compromisso afetivo"},{"a":24,"b":26,"reading":"Sentimento reservado ou descoberta afetiva"},{"a":24,"b":27,"reading":"Mensagem de carinho"},{"a":24,"b":28,"reading":"Homem associado a afeto"},{"a":24,"b":29,"reading":"Mulher associada a afeto"},{"a":24,"b":30,"reading":"Afeto maduro e sereno"},{"a":24,"b":31,"reading":"Alegria afetiva"},{"a":24,"b":32,"reading":"Sensibilidade romântica ou criativa"},{"a":24,"b":33,"reading":"Decisão do coração"},{"a":24,"b":34,"reading":"Generosidade ou valor afetivo dos recursos"},{"a":24,"b":35,"reading":"Afeto estável"},{"a":24,"b":36,"reading":"Afeto vivido como responsabilidade ou dor"},{"a":25,"b":26,"reading":"Acordo reservado ou ainda em estudo"},{"a":25,"b":27,"reading":"Contrato ou compromisso por escrito"},{"a":25,"b":28,"reading":"Homem ligado a compromisso"},{"a":25,"b":29,"reading":"Mulher ligada a compromisso"},{"a":25,"b":30,"reading":"Compromisso maduro"},{"a":25,"b":31,"reading":"Acordo favorável"},{"a":25,"b":32,"reading":"Compromisso emocional ou artístico"},{"a":25,"b":33,"reading":"Acordo decisivo"},{"a":25,"b":34,"reading":"Contrato comercial ou financeiro"},{"a":25,"b":35,"reading":"Compromisso duradouro ou profissional"},{"a":25,"b":36,"reading":"Compromisso que pesa"},{"a":26,"b":27,"reading":"Informação registrada ou estudo documentado"},{"a":26,"b":28,"reading":"Homem ligado a conhecimento ou reserva"},{"a":26,"b":29,"reading":"Mulher ligada a conhecimento ou reserva"},{"a":26,"b":30,"reading":"Sabedoria e estudo"},{"a":26,"b":31,"reading":"Conhecimento revelado ou esclarecido"},{"a":26,"b":32,"reading":"Conhecimento intuitivo ou criativo"},{"a":26,"b":33,"reading":"Descoberta decisiva"},{"a":26,"b":34,"reading":"Conhecimento financeiro"},{"a":26,"b":35,"reading":"Especialização profissional"},{"a":26,"b":36,"reading":"Aprendizado exigente ou questão reservada que pesa"},{"a":27,"b":28,"reading":"Mensagem de ou sobre um homem"},{"a":27,"b":29,"reading":"Mensagem de ou sobre uma mulher"},{"a":27,"b":30,"reading":"Comunicação conciliadora"},{"a":27,"b":31,"reading":"Comunicado favorável ou esclarecedor"},{"a":27,"b":32,"reading":"Mensagem emocional ou de reconhecimento"},{"a":27,"b":33,"reading":"Documento decisivo"},{"a":27,"b":34,"reading":"Documento financeiro"},{"a":27,"b":35,"reading":"Documento profissional"},{"a":27,"b":36,"reading":"Comunicado sobre responsabilidade"},{"a":28,"b":29,"reading":"Encontro ou relação entre significadores"},{"a":28,"b":30,"reading":"Homem ligado a serenidade ou experiência"},{"a":28,"b":31,"reading":"Homem ligado a êxito ou clareza"},{"a":28,"b":32,"reading":"Homem ligado a emoções ou reconhecimento"},{"a":28,"b":33,"reading":"Homem ligado a solução ou decisão"},{"a":28,"b":34,"reading":"Homem ligado a recursos ou negócios"},{"a":28,"b":35,"reading":"Homem ligado a estabilidade ou trabalho"},{"a":28,"b":36,"reading":"Homem ligado a responsabilidade ou provação"},{"a":29,"b":30,"reading":"Mulher ligada a serenidade ou experiência"},{"a":29,"b":31,"reading":"Mulher ligada a êxito ou clareza"},{"a":29,"b":32,"reading":"Mulher ligada a emoções ou reconhecimento"},{"a":29,"b":33,"reading":"Mulher ligada a solução ou decisão"},{"a":29,"b":34,"reading":"Mulher ligada a recursos ou negócios"},{"a":29,"b":35,"reading":"Mulher ligada a estabilidade ou trabalho"},{"a":29,"b":36,"reading":"Mulher ligada a responsabilidade ou provação"},{"a":30,"b":31,"reading":"Paz e vitalidade"},{"a":30,"b":32,"reading":"Serenidade emocional ou artística"},{"a":30,"b":33,"reading":"Conciliação decisiva"},{"a":30,"b":34,"reading":"Prosperidade com equilíbrio"},{"a":30,"b":35,"reading":"Estabilidade madura"},{"a":30,"b":36,"reading":"Paciência diante de um peso"},{"a":31,"b":32,"reading":"Reconhecimento e criatividade"},{"a":31,"b":33,"reading":"Êxito por solução clara"},{"a":31,"b":34,"reading":"Prosperidade ou clareza financeira"},{"a":31,"b":35,"reading":"Sucesso profissional ou estabilidade"},{"a":31,"b":36,"reading":"Clareza e força diante de dificuldade"},{"a":32,"b":33,"reading":"Intuição ou reconhecimento que orienta solução"},{"a":32,"b":34,"reading":"Valor do trabalho criativo ou emoção ligada a recursos"},{"a":32,"b":35,"reading":"Reconhecimento profissional ou estabilidade emocional"},{"a":32,"b":36,"reading":"Peso emocional ou busca de sentido"},{"a":33,"b":34,"reading":"Solução financeira"},{"a":33,"b":35,"reading":"Solução profissional ou segurança consolidada"},{"a":33,"b":36,"reading":"Resolução de uma obrigação ou questão difícil"},{"a":34,"b":35,"reading":"Segurança financeira ou fluxo profissional"},{"a":34,"b":36,"reading":"Responsabilidade financeira ou pressão material"},{"a":35,"b":36,"reading":"Responsabilidade profissional ou estabilidade vivida como peso"}],"note":"Leituras autorais e simbólicas; a ordem é uma convenção de estudo, não uma regra universal."}</script>
+<script>
+"use strict";
+const {cards,pairs}=JSON.parse(document.getElementById('data').textContent);
+const byId=new Map(cards.map(c=>[c.id,c]));
+const lookup=new Map(pairs.map(p=>[p.a+'-'+p.b,p]));
+const pairOf=(a,b)=>lookup.get(Math.min(a,b)+'-'+Math.max(a,b));
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+const symbols=['♞','☘','⛵','⌂','♣','☁','∿','✝','✿','☾','⚒','♬','✧','♜','♟','✦','✈','♞','♜','❀','▲','⑂','∴','♥','◯','▤','✉','♂','♀','⚜','☀','☾','⚿','♓','⚓','✚'];
+
+/* ---------- vocabulário simbólico de cada carta ----------
+   ar: artigo · pl: plural · tom: 1 favorável, 0 neutra, -1 desafiadora
+   ess: essência · img: imagem do símbolo · foco: o assunto quando é a 1ª carta
+   qual: como qualifica quando é a 2ª carta · amorN/amorQ e trabN/trabQ: leitura por área
+   cons: conselho · perg: pergunta para reflexão */
+const X={
+1:{ar:'o',tom:1,ess:'O mensageiro a galope. Representa aquilo que chega — notícias, visitas, propostas — e a velocidade com que as coisas começam a se mover.',img:'um cavaleiro que se aproxima a galope',foco:'chegadas, notícias e o primeiro movimento de algo que já está a caminho',qual:'que chega depressa e coloca a situação em movimento',amorN:'uma aproximação, uma mensagem ou a chegada de alguém',amorQ:'que acontece rápido e pede uma resposta sem muita demora',trabN:'uma notícia, um contato ou uma proposta nova',trabQ:'que acelera os prazos e exige prontidão',cons:'Responda com agilidade, mas confirme a informação antes de agir.',perg:'O que está chegando — e você está pronto para receber?'},
+2:{ar:'o',tom:1,ess:'A pequena sorte que brota no caminho. Fala de oportunidades breves, alívios inesperados e da leveza de quem sabe aproveitar o momento.',img:'um trevo que surge entre a grama',foco:'uma chance passageira, um golpe de sorte ou um alívio inesperado',qual:'que é breve e precisa ser aproveitado enquanto dura',amorN:'um flerte, um encontro casual ou um momento leve a dois',amorQ:'que traz alegria, mas pede leveza e não promessas longas',trabN:'uma oportunidade pontual ou uma janela favorável',trabQ:'que se abre por pouco tempo e favorece quem age logo',cons:'Aproveite a chance agora; não espere que ela se repita.',perg:'Qual pequena oportunidade você está deixando passar?'},
+3:{ar:'o',tom:0,ess:'A embarcação que deixa o porto. Simboliza viagens, distância, comércio e o desejo de ampliar horizontes — e também a saudade de quem parte.',img:'um navio que deixa o porto rumo ao horizonte',foco:'distância, viagens, expansão e tudo o que vem de longe',qual:'que envolve distância, viagem ou a busca por novos horizontes',amorN:'uma relação à distância ou o desejo de ir além do conhecido',amorQ:'que se desenvolve com tempo, distância ou saudade',trabN:'uma expansão, um negócio externo ou uma viagem a trabalho',trabQ:'que amplia o alcance, mas leva tempo para se concretizar',cons:'Pense no percurso inteiro: planeje a travessia antes de zarpar.',perg:'Para onde você deseja ir — e o que precisa deixar no porto?'},
+4:{ar:'a',tom:1,ess:'O lar e suas paredes protetoras. Representa família, segurança, raízes cotidianas e tudo o que nos dá a sensação de pertencer.',img:'uma casa com a luz acesa na janela',foco:'o lar, a família e a base de segurança de quem consulta',qual:'que diz respeito ao lar, à família ou à sensação de segurança',amorN:'a convivência, a intimidade do dia a dia ou a vida em família',amorQ:'que busca estabilidade, acolhimento e um lugar seguro',trabN:'a estrutura interna, a equipe mais próxima ou o trabalho feito em casa',trabQ:'que se apoia em bases sólidas e conhecidas',cons:'Cuide da sua base antes de expandir.',perg:'Onde você se sente verdadeiramente em casa?'},
+5:{ar:'a',tom:1,ess:'As raízes profundas e o crescimento lento. Fala de saúde, vitalidade, história pessoal e de processos que levam tempo para amadurecer.',img:'uma árvore antiga de raízes profundas',foco:'processos de longo prazo, raízes, bem-estar e crescimento gradual',qual:'que cresce devagar, tem raízes antigas e pede paciência',amorN:'um vínculo enraizado ou uma história de longa data',amorQ:'que amadurece com o tempo e não pode ser apressado',trabN:'um projeto de longo prazo ou uma carreira construída aos poucos',trabQ:'que se fortalece de forma gradual e consistente',cons:'Dê tempo ao tempo e cuide daquilo que sustenta você.',perg:'O que em você precisa de cuidado para continuar crescendo?'},
+6:{ar:'as',pl:1,tom:-1,ess:'O céu encoberto que esconde o horizonte. Indica dúvidas, confusão, informações incompletas e fases em que ainda não é possível enxergar com clareza.',img:'nuvens carregadas que encobrem o céu',foco:'dúvidas, confusão e informações que ainda não estão claras',qual:'que ainda está encoberto por dúvidas ou informações incompletas',amorN:'sentimentos confusos ou uma relação sem definição',amorQ:'que ainda não mostra com clareza o que deseja',trabN:'um cenário instável ou com dados incompletos',trabQ:'que exige cautela até que as informações se esclareçam',cons:'Não decida no nevoeiro; espere a visibilidade melhorar.',perg:'O que você ainda não consegue ver com clareza — e por quê?'},
+7:{ar:'a',tom:-1,ess:'O caminho sinuoso e o desejo que se enrosca. Fala de complexidade, rodeios, sedução e estratégia — às vezes de rivalidades e intenções pouco claras.',img:'uma serpente que desliza em curvas',foco:'complicações, caminhos indiretos, desejo e intenções difíceis de ler',qual:'que segue por caminhos indiretos e pede discernimento',amorN:'um desejo intenso, uma atração complicada ou uma terceira presença',amorQ:'que envolve sedução, rodeios ou intenções não ditas',trabN:'uma negociação complexa, uma disputa ou um jogo de interesses',trabQ:'que avança por vias sinuosas e exige atenção aos detalhes',cons:'Observe as intenções antes de confiar; nem tudo segue em linha reta.',perg:'Onde você está dando voltas em vez de seguir direto?'},
+8:{ar:'o',tom:-1,ess:'O fim que prepara a transformação. Representa encerramentos, pausas necessárias, cansaço e o fechamento de ciclos que já cumpriram seu papel.',img:'um caixão fechado sob a luz de velas',foco:'encerramentos, pausas e transformações profundas',qual:'que chega ao fim ou precisa de uma pausa para se transformar',amorN:'o encerramento de uma fase afetiva ou uma relação em pausa',amorQ:'que se encerra ou se transforma profundamente',trabN:'o fim de um projeto, de um contrato ou de uma etapa profissional',trabQ:'que se fecha para abrir espaço a algo diferente',cons:'Deixe ir o que já terminou; o descanso também é movimento.',perg:'O que já cumpriu seu ciclo e ainda está sendo carregado?'},
+9:{ar:'o',tom:1,ess:'O presente oferecido com carinho. Simboliza gentileza, convites, alegria, beleza e o reconhecimento que chega em forma de gesto.',img:'um buquê de flores oferecido com carinho',foco:'gentilezas, presentes, convites e momentos de alegria',qual:'que vem como presente, gentileza ou motivo de alegria',amorN:'um gesto de carinho, um convite ou uma surpresa agradável',amorQ:'que encanta, aproxima e traz delicadeza',trabN:'um reconhecimento, uma oferta ou um ambiente agradável',trabQ:'que valoriza o esforço e traz satisfação',cons:'Aceite com gratidão o que é oferecido — e retribua.',perg:'Que gentileza você pode oferecer ou aceitar hoje?'},
+10:{ar:'a',tom:-1,ess:'A lâmina que colhe e corta. Indica decisões rápidas, rupturas, cortes necessários e acontecimentos súbitos que mudam o rumo das coisas.',img:'uma foice que corta o trigo maduro',foco:'cortes, decisões rápidas e acontecimentos súbitos',qual:'que acontece de repente ou exige um corte decidido',amorN:'uma ruptura, uma decisão afetiva ou um limite que precisa ser posto',amorQ:'que se resolve por um corte rápido, às vezes doloroso',trabN:'uma decisão administrativa, um corte de gastos ou uma virada brusca',trabQ:'que exige decisões firmes e imediatas',cons:'Corte o que é preciso, com precisão — não por impulso.',perg:'Que limite você precisa estabelecer agora?'},
+11:{ar:'o',tom:-1,ess:'O movimento que se repete. Fala de tensões, discussões, esforço físico, disciplina e de padrões que voltam até serem compreendidos.',img:'um chicote que estala no ar repetidas vezes',foco:'tensões repetidas, discussões, esforço e disciplina',qual:'que se repete, gera atrito ou exige prática constante',amorN:'discussões recorrentes, uma paixão intensa ou um padrão repetido',amorQ:'que alterna atrito e intensidade',trabN:'uma rotina puxada, cobranças ou debates frequentes',trabQ:'que pede esforço contínuo e desgasta se não houver pausa',cons:'Quebre o ciclo: transforme a repetição em treino, não em briga.',perg:'Que padrão está se repetindo na sua vida?'},
+12:{ar:'os',pl:1,tom:0,ess:'As aves que conversam nos galhos. Representam diálogos, trocas, telefonemas e agitação — e também a ansiedade de quem fala ou pensa demais.',img:'um casal de pássaros conversando no galho',foco:'conversas, trocas, agitação e pequenas preocupações',qual:'que se resolve pela conversa ou provoca agitação e falatório',amorN:'uma conversa a dois, mensagens trocadas ou um nervosismo afetivo',amorQ:'que depende de diálogo e pode gerar ansiedade',trabN:'reuniões, negociações, telefonemas ou boatos',trabQ:'que circula em conversas e exige comunicação clara',cons:'Fale com clareza e escute com calma; evite o ruído.',perg:'Que conversa você está adiando?'},
+13:{ar:'a',tom:1,ess:'O olhar novo diante do mundo. Simboliza começos, inocência, simplicidade, curiosidade e algo pequeno que ainda vai crescer.',img:'uma criança que dá os primeiros passos',foco:'começos, novidades, simplicidade e algo ainda pequeno',qual:'que está no início, é novo ou ainda pequeno',amorN:'um começo afetivo, um sentimento ingênuo ou uma pessoa nova',amorQ:'que nasce com leveza e ainda precisa amadurecer',trabN:'um projeto iniciante, um aprendizado ou uma nova função',trabQ:'que está começando e pede cuidado nos primeiros passos',cons:'Comece pequeno e com curiosidade — não é preciso saber tudo agora.',perg:'O que você pode olhar de novo, com olhos de principiante?'},
+14:{ar:'a',tom:0,ess:'A astúcia de quem observa antes de agir. Fala de estratégia, trabalho, cautela e autopreservação — e da necessidade de verificar o que parece bom demais.',img:'uma raposa atenta à beira da floresta',foco:'estratégia, trabalho, cautela e a necessidade de verificar',qual:'que pede estratégia, verificação e uma desconfiança saudável',amorN:'uma relação marcada por cálculo ou autoproteção',amorQ:'que exige atenção às intenções e cuidado consigo',trabN:'o próprio trabalho, uma estratégia ou um ambiente competitivo',trabQ:'que pede inteligência, discrição e conferência dos detalhes',cons:'Verifique antes de confiar e pense dois passos à frente.',perg:'O que precisa ser conferido antes de você seguir?'},
+15:{ar:'o',tom:1,ess:'A força que protege — e que pode dominar. Representa poder, recursos, liderança e proteção, mas também o controle excessivo de quem se sente forte.',img:'um urso imponente guardando a entrada da caverna',foco:'poder, proteção, recursos e figuras de autoridade',qual:'que tem força, respaldo ou envolve alguém com poder',amorN:'uma presença protetora, forte ou possessiva',amorQ:'que oferece abrigo, mas pode tender ao controle',trabN:'um chefe, um investidor, recursos ou uma posição de liderança',trabQ:'que conta com respaldo e força para se sustentar',cons:'Use sua força para proteger, não para controlar.',perg:'Onde está a sua força — e como você a usa?'},
+16:{ar:'as',pl:1,tom:1,ess:'O céu limpo que orienta o viajante. Fala de esperança, inspiração, metas, clareza de propósito e da sensação de estar no caminho certo.',img:'um céu estrelado que orienta o viajante',foco:'esperança, orientação, metas e inspiração',qual:'que é guiado por esperança, propósito e uma direção clara',amorN:'um ideal afetivo, uma relação inspiradora ou um sonho a dois',amorQ:'que se guia por esperança e propósito compartilhado',trabN:'metas, visibilidade, planos ou uma carreira com propósito',trabQ:'que avança orientado por objetivos claros',cons:'Siga a sua estrela, mas mantenha os pés no chão.',perg:'Qual é a sua estrela-guia neste momento?'},
+17:{ar:'a',tom:1,ess:'A ave que retorna trazendo o novo. Simboliza mudanças, renovação, mudança de casa, melhorias e transições que reorganizam a vida.',img:'uma cegonha que levanta voo rumo a outro ninho',foco:'mudanças, transições e renovação',qual:'que está mudando, se renova ou entra em uma fase de transição',amorN:'uma renovação na relação ou uma nova fase a dois',amorQ:'que se transforma e ganha um novo formato',trabN:'uma mudança de função, de empresa ou de método',trabQ:'que se reorganiza e melhora com a transição',cons:'Acolha a mudança; ela vem para melhorar o que já não servia.',perg:'Que mudança está pedindo para acontecer?'},
+18:{ar:'o',tom:1,ess:'O companheiro fiel. Representa amizade, lealdade, apoio, confiança e as pessoas que caminham ao nosso lado sem pedir nada em troca.',img:'um cão fiel sentado ao lado do dono',foco:'amizade, lealdade e apoio confiável',qual:'que conta com lealdade, confiança e o apoio de alguém próximo',amorN:'uma relação de cumplicidade, companheirismo e confiança',amorQ:'que se sustenta na lealdade e na amizade',trabN:'um colega leal, um parceiro confiável ou um apoio próximo',trabQ:'que conta com aliados confiáveis',cons:'Conte com quem é leal — e seja leal também.',perg:'Quem está ao seu lado nesta questão?'},
+19:{ar:'a',tom:0,ess:'A construção alta e isolada. Fala de instituições, empresas, autoridade, burocracia e autonomia — e também de solidão ou distanciamento.',img:'uma torre alta e solitária no horizonte',foco:'instituições, estruturas formais, autonomia e distanciamento',qual:'que passa por canais formais ou envolve isolamento e autonomia',amorN:'uma postura distante, independente ou um período de solitude',amorQ:'que mantém certa distância e preserva a individualidade',trabN:'uma empresa, um órgão público, a hierarquia ou um processo burocrático',trabQ:'que segue regras, prazos e canais oficiais',cons:'Respeite os procedimentos e preserve a sua autonomia.',perg:'Você está se protegendo ou se isolando?'},
+20:{ar:'o',tom:1,ess:'O espaço público onde as pessoas se encontram. Representa vida social, eventos, redes de contato, público, visibilidade e convívio.',img:'um jardim florido cheio de visitantes',foco:'vida social, encontros, público e redes de contato',qual:'que acontece em público, em grupo ou ganha visibilidade',amorN:'um encontro social, apresentações ou a relação exposta ao público',amorQ:'que se desenvolve entre amigos, festas e olhares externos',trabN:'networking, eventos, clientes ou a imagem pública',trabQ:'que depende de contatos e de visibilidade',cons:'Saia, circule e deixe-se ver: a sua rede também é um recurso.',perg:'Em que ambientes você floresce?'},
+21:{ar:'a',tom:-1,ess:'O obstáculo que se ergue no caminho. Indica atrasos, bloqueios e resistências, e a necessidade de paciência, persistência ou de um novo trajeto.',img:'uma montanha íngreme bloqueando a estrada',foco:'obstáculos, atrasos e resistências',qual:'que encontra resistência, atraso ou bloqueio',amorN:'uma barreira afetiva, uma distância emocional ou um impasse',amorQ:'que esbarra em obstáculos e exige paciência',trabN:'um projeto travado, uma burocracia pesada ou uma concorrência dura',trabQ:'que avança devagar diante de resistências',cons:'Tenha paciência: suba aos poucos ou procure outro caminho.',perg:'Este obstáculo é para ser escalado ou contornado?'},
+22:{ar:'os',pl:1,tom:0,ess:'A encruzilhada que abre possibilidades. Fala de escolhas, alternativas e decisões — da liberdade e da responsabilidade de seguir por uma estrada.',img:'uma estrada que se divide em dois caminhos',foco:'escolhas, alternativas e decisões',qual:'que exige escolher entre alternativas',amorN:'uma escolha afetiva ou uma relação diante de uma encruzilhada',amorQ:'que pede uma decisão sobre qual rumo seguir',trabN:'opções de carreira, propostas paralelas ou novas rotas',trabQ:'que abre alternativas e pede uma escolha consciente',cons:'Avalie as opções e escolha — não decidir também é uma decisão.',perg:'Qual caminho é realmente seu?'},
+23:{ar:'os',pl:1,tom:-1,ess:'O que rói aos poucos. Representa desgaste, perdas, preocupações e estresse — aquilo que vai diminuindo em silêncio se não for cuidado.',img:'ratos que roem silenciosamente a despensa',foco:'desgaste, pequenas perdas e preocupações que se acumulam',qual:'que se desgasta aos poucos ou é corroído pela preocupação',amorN:'um desgaste afetivo, insegurança ou ciúme',amorQ:'que perde força aos poucos se não for cuidado',trabN:'perdas, estresse, falhas ou recursos escoando',trabQ:'que sofre um desgaste silencioso e precisa de revisão',cons:'Identifique o vazamento e estanque-o cedo.',perg:'O que está consumindo a sua energia sem que você perceba?'},
+24:{ar:'o',tom:1,ess:'O sentimento que move. Simboliza amor, afeto, paixão, generosidade e tudo aquilo que fazemos com entusiasmo verdadeiro.',img:'um coração vermelho que pulsa',foco:'afeto, amor, desejo e entusiasmo',qual:'que é movido pelo afeto e pelo entusiasmo',amorN:'o próprio amor, um sentimento sincero ou uma paixão',amorQ:'que é vivido com sentimento verdadeiro',trabN:'um trabalho feito com paixão ou um ambiente acolhedor',trabQ:'que se sustenta no entusiasmo e na dedicação',cons:'Escute o coração, mas não o deixe falar sozinho.',perg:'O que faz o seu coração bater mais forte?'},
+25:{ar:'o',tom:1,ess:'O círculo que une. Representa compromissos, contratos, parcerias e casamentos — e os ciclos que se repetem e se renovam.',img:'um anel de ouro que fecha o círculo',foco:'compromissos, acordos, parcerias e ciclos',qual:'que se firma por meio de um compromisso ou acordo',amorN:'um compromisso, um noivado ou uma união firmada',amorQ:'que busca formalização e continuidade',trabN:'um contrato, uma sociedade ou um acordo comercial',trabQ:'que se firma por meio de um vínculo formal',cons:'Firme acordos claros e honre o que prometer.',perg:'Com o que você está realmente comprometido?'},
+26:{ar:'o',tom:0,ess:'O conhecimento guardado entre capas. Fala de estudo, segredos, informações reservadas e de tudo aquilo que ainda não foi revelado.',img:'um livro fechado guardando segredos',foco:'conhecimento, estudo, segredos e assuntos ainda não revelados',qual:'que ainda está oculto, em estudo ou guardado em segredo',amorN:'um sentimento guardado, um segredo ou algo ainda não dito',amorQ:'que ainda não foi revelado por completo',trabN:'estudos, pesquisas, especializações ou informações confidenciais',trabQ:'que depende de conhecimento ou de informações reservadas',cons:'Estude o assunto a fundo e guarde o que ainda não deve ser dito.',perg:'O que você ainda não sabe — ou ainda não quer revelar?'},
+27:{ar:'a',tom:0,ess:'A mensagem escrita. Representa documentos, comunicados, papéis, e-mails e as informações que chegam por escrito.',img:'uma carta selada com lacre',foco:'mensagens, documentos e comunicados escritos',qual:'que passa por mensagens, papéis ou registros escritos',amorN:'uma mensagem, uma declaração escrita ou uma conversa por texto',amorQ:'que se expressa por palavras escritas',trabN:'documentos, e-mails, contratos ou comunicados formais',trabQ:'que precisa ser registrado e documentado',cons:'Registre por escrito e leia com atenção antes de assinar.',perg:'Que mensagem precisa ser escrita — ou lida com mais calma?'},
+28:{ar:'o',tom:0,p:1,ess:'O significador masculino. Representa o consulente homem ou uma figura masculina importante na questão; as cartas ao redor descrevem a sua situação.',img:'a figura de um homem de pé, olhando adiante',foco:'o homem da consulta — o próprio consulente ou uma figura masculina relevante',qual:'que envolve diretamente a figura masculina da leitura',amorN:'o homem envolvido na questão afetiva',amorQ:'que conta com a participação direta da figura masculina da leitura',trabN:'um colega, chefe, cliente ou parceiro',trabQ:'que conta com a participação direta de um homem',cons:'Observe o papel desse homem na situação — e o que ele realmente deseja.',perg:'Qual é o papel desse homem na sua questão?'},
+29:{ar:'a',tom:0,p:1,ess:'O significador feminino. Representa a consulente mulher ou uma figura feminina importante na questão; as cartas ao redor descrevem a sua situação.',img:'a figura de uma mulher de pé, olhando adiante',foco:'a mulher da consulta — a própria consulente ou uma figura feminina relevante',qual:'que envolve diretamente a figura feminina da leitura',amorN:'a mulher envolvida na questão afetiva',amorQ:'que conta com a participação direta da figura feminina da leitura',trabN:'uma colega, chefe, cliente ou parceira',trabQ:'que conta com a participação direta de uma mulher',cons:'Observe o papel dessa mulher na situação — e o que ela realmente deseja.',perg:'Qual é o papel dessa mulher na sua questão?'},
+30:{ar:'os',pl:1,tom:1,ess:'A flor da serenidade. Fala de paz, maturidade, harmonia, ética e da sabedoria que só o tempo traz.',img:'lírios brancos em plena floração',foco:'paz, maturidade, harmonia e experiência',qual:'que se resolve com serenidade, maturidade e calma',amorN:'uma relação madura, harmoniosa e tranquila',amorQ:'que encontra paz e equilíbrio com o tempo',trabN:'um ambiente harmonioso, alguém experiente ou um acordo ético',trabQ:'que avança com calma, ética e experiência',cons:'Aja com serenidade; a pressa não ajuda aqui.',perg:'Como agiria a sua versão mais serena e experiente?'},
+31:{ar:'o',tom:1,ess:'A luz plena do meio-dia. Simboliza sucesso, energia, clareza, otimismo e a vitória que dissipa as sombras.',img:'o sol que brilha a pino',foco:'sucesso, clareza, energia e vitalidade',qual:'que ganha clareza, energia e tende ao êxito',amorN:'uma relação feliz, calorosa e cheia de vida',amorQ:'que se ilumina e traz alegria verdadeira',trabN:'um sucesso, uma conquista ou uma fase de muita energia',trabQ:'que tende ao êxito e ao reconhecimento',cons:'Avance com confiança: o momento favorece a clareza.',perg:'O que acontece se você se permitir brilhar?'},
+32:{ar:'a',tom:0,ess:'A luz noturna que revela o que se sente. Fala de emoções, intuição, criatividade e reputação — e do reconhecimento que vem do talento.',img:'a lua cheia refletida na água',foco:'emoções, intuição, criatividade e reconhecimento',qual:'que mexe com as emoções, a intuição ou a reputação',amorN:'um sentimento profundo, o romantismo ou uma forte atração emocional',amorQ:'que é vivido com intensidade emocional',trabN:'reconhecimento, reputação, criatividade ou trabalho artístico',trabQ:'que traz reconhecimento pelo talento',cons:'Confie na intuição, mas não deixe a emoção decidir sozinha.',perg:'O que a sua intuição está tentando dizer?'},
+33:{ar:'a',tom:1,ess:'A chave que abre o que estava fechado. Representa soluções, respostas, acesso, certeza e momentos decisivos.',img:'uma chave dourada girando na fechadura',foco:'soluções, respostas e pontos decisivos',qual:'que encontra solução ou se torna decisivo',amorN:'uma resposta afetiva, um momento decisivo ou uma porta aberta',amorQ:'que se destrava e encontra caminho',trabN:'uma solução, um acesso, uma aprovação ou uma resposta definitiva',trabQ:'que se resolve de forma decisiva',cons:'A resposta está ao seu alcance: use-a.',perg:'Que porta você já tem a chave para abrir?'},
+34:{ar:'os',pl:1,tom:1,ess:'Os peixes que circulam em águas abundantes. Simbolizam dinheiro, recursos, negócios, prosperidade e tudo o que flui e se multiplica.',img:'peixes que nadam em águas abundantes',foco:'dinheiro, recursos, negócios e prosperidade',qual:'que envolve dinheiro, recursos ou fluxo de negócios',amorN:'a dimensão material da relação ou uma generosidade abundante',amorQ:'que envolve questões práticas, materiais ou de generosidade',trabN:'finanças, vendas, negócios ou rendimentos',trabQ:'que gera fluxo, ganhos e circulação de recursos',cons:'Faça os seus recursos circularem com inteligência.',perg:'Como o seu dinheiro e a sua energia estão circulando?'},
+35:{ar:'a',tom:1,ess:'O peso que mantém o barco firme. Representa estabilidade, segurança, perseverança, trabalho duradouro e aquilo que permanece.',img:'uma âncora firme no fundo do mar',foco:'estabilidade, permanência e trabalho duradouro',qual:'que se firma, permanece e ganha estabilidade',amorN:'uma relação estável, segura e duradoura',amorQ:'que se ancora e permanece',trabN:'um emprego estável, um objetivo de longo prazo ou a própria carreira',trabQ:'que se consolida e oferece segurança',cons:'Firme-se no que é sólido e persista.',perg:'Onde você precisa lançar âncora — e onde precisa levantá-la?'},
+36:{ar:'a',tom:-1,ess:'O peso e o sentido do caminho. Fala de responsabilidades, provações, deveres e fé — daquilo que precisamos carregar para crescer.',img:'uma cruz erguida no alto da colina',foco:'responsabilidades, provações, fé e sentido',qual:'que pesa como responsabilidade ou provação, mas carrega sentido',amorN:'uma relação marcada por sacrifícios ou um amor vivido como dever',amorQ:'que pesa, mas ensina e pede fé',trabN:'uma responsabilidade pesada, uma obrigação ou um teste de resistência',trabQ:'que exige dedicação e senso de dever',cons:'Carregue apenas o que é seu e encontre sentido no esforço.',perg:'Qual peso é seu de fato — e qual você pode soltar?'}
+};
+const The=c=>cap(X[c.id].ar)+' '+c.name;
+const the=c=>X[c.id].ar+' '+c.name;
+const vb=(c,s,p)=>X[c.id].pl?p:s;
+
+/* Leituras desenvolvidas como exemplos para comparar as duas ordens. */
+const STUDY_PAIRS={
+  '1-2':{
+    reading:['Uma notícia abre uma oportunidade','Uma oportunidade ganha movimento'],
+    scene:'Imagine o mensageiro passando por um trevo pequeno à beira da estrada. O Cavaleiro põe algo em circulação. O Trevo mostra por que vale prestar atenção agora: a chance pode caber em um intervalo curto.',
+    focus:['Comece pelo que chegou. Uma mensagem, visita ou proposta dá notícia de algo que pode ser aproveitado enquanto está disponível.','Comece pela brecha que apareceu. O Cavaleiro aponta como ela ganha movimento, por exemplo, com um contato, uma visita ou uma resposta rápida.'],
+    affection:'Um convite de última hora pode aproximar duas pessoas. Observe o que acontece quando o convite é aceito e como cada uma participa desse primeiro movimento.',
+    work:'Uma vaga de última hora ou uma proposta com prazo curto pede uma resposta ágil. Confirme o prazo e as condições antes de assumir o compromisso.',
+    advice:'Responda no tempo da oportunidade e confirme o próximo passo.',
+    question:'Que informação ajudaria você a aproveitar a chance com segurança?'
+  },
+  '1-6':{
+    reading:['Uma informação chega com lacunas','A dúvida se concentra numa notícia'],
+    scene:'O Cavaleiro aparece antes que a névoa baixe. Algo chegou até você, e as Nuvens deixam o significado em aberto. A diferença entre a mensagem e sua interpretação vira o centro da leitura.',
+    focus:['Parta da notícia que chegou. As Nuvens chamam atenção para uma omissão, duas versões do relato ou um detalhe importante que ainda precisa de confirmação.','Parta da incerteza. O Cavaleiro concentra a dúvida numa visita, mensagem ou resposta que chegou ou ainda está a caminho.'],
+    affection:'Uma mensagem curta pode comportar mais de um sentido. Retome a conversa com uma pergunta sobre o ponto que ficou ambíguo.',
+    work:'Um aviso de mudança sem data ou responsável deixa a equipe sem referência. Pergunte quem decide, quando começa e o que já foi confirmado.',
+    advice:'Recupere a fonte da informação e formule uma pergunta que esclareça a lacuna.',
+    question:'O que você sabe diretamente sobre essa notícia?'
+  },
+  '4-17':{
+    reading:['Uma mudança mexe com a base familiar','Uma mudança procura um lugar para pousar'],
+    scene:'A Cegonha passa sobre o telhado. A Casa reúne os hábitos e vínculos que dão sustentação, e a Cegonha traz a passagem para uma nova forma de viver essa base.',
+    focus:['Comece pelo lar ou pela rotina familiar. A Cegonha pode apontar uma mudança de endereço, de convivência ou de responsabilidades em casa.','Comece pela transição. A Casa mostra onde ela precisa se assentar: no espaço em que se vive, na família ou nos hábitos que dão segurança.'],
+    affection:'Uma mudança de rotina pode exigir novas conversas sobre cuidado, presença e espaço pessoal.',
+    work:'Uma equipe em transição pode precisar redefinir horários, local de trabalho ou acordos que sustentam a rotina.',
+    advice:'Escolha um hábito que ajude a manter a sensação de continuidade durante a mudança.',
+    question:'O que faz um lugar parecer seu quando a rotina muda?'
+  },
+  '6-31':{
+    reading:['Uma dúvida começa a se esclarecer','Uma certeza ainda pede conferência'],
+    scene:'As Nuvens passam diante do Sol e mudam o que se consegue enxergar. Juntas, as cartas ajudam a examinar o que ganhou clareza e onde ainda há sombra.',
+    focus:['A incerteza é o ponto de partida. O Sol destaca um fato, uma explicação ou uma conversa que permite enxergar melhor a situação.','Algo aparece com força ou parece evidente. As Nuvens pedem que você confira as lacunas antes de tratar essa clareza como completa.'],
+    affection:'Uma conversa franca pode esclarecer um mal-entendido. Observe se a explicação e a conduta das pessoas apontam na mesma direção.',
+    work:'Um bom resultado pode vir acompanhado de dados incompletos. Separe o que já é possível demonstrar das hipóteses que ainda precisam ser testadas.',
+    advice:'Dê nome ao que ficou claro e anote a pergunta que continua em aberto.',
+    question:'Que evidência mudaria sua leitura da situação hoje?'
+  },
+  '10-25':{
+    reading:['Um corte redefine um compromisso','Um compromisso pede uma decisão firme'],
+    scene:'A Foice se aproxima de um Anel. A Foice traz o gesto de cortar ou delimitar, e o Anel mostra o que está em jogo: uma promessa, uma parceria ou um ciclo recorrente.',
+    focus:['Comece pelo corte. Pergunte qual acordo muda quando uma condição, obrigação ou rotina é interrompida.','Comece pelo compromisso. A Foice destaca uma decisão urgente sobre seus limites, sua continuidade ou os termos que precisam ser revistos.'],
+    affection:'Um limite claro pode mudar a forma de convivência. Identifique qual combinado precisa ser conversado de novo e o que cada pessoa pode assumir.',
+    work:'A dupla pode aparecer quando um contrato precisa ter uma cláusula revista, um escopo cortado ou uma renovação decidida.',
+    advice:'Identifique qual obrigação será afetada e converse com as pessoas envolvidas antes de definir o corte.',
+    question:'Qual condição precisa mudar para que o acordo continue fazendo sentido?'
+  },
+  '18-23':{
+    reading:['Um vínculo de confiança sofre desgaste','Um desgaste aparece na rede de apoio'],
+    scene:'O Cão continua por perto enquanto os Ratos roem a borda do que o sustenta. A combinação pede atenção ao desgaste que vai se acumulando em uma relação de confiança.',
+    focus:['O vínculo vem primeiro. Observe as pequenas frustrações ou cobranças repetidas que consomem a disposição de apoiar.','O desgaste vem primeiro. O Cão indica onde ele pode estar aparecendo: numa amizade, numa parceria ou na relação com quem oferece suporte.'],
+    affection:'Uma amizade pode começar a parecer desequilibrada quando uma pessoa assume repetidamente o papel de resolver tudo.',
+    work:'Uma parceria confiável pode perder fôlego com pedidos de última hora e responsabilidades sem dono.',
+    advice:'Nomeie um desgaste concreto e combine uma divisão de responsabilidades que possa ser revista.',
+    question:'Que pequeno incômodo vem se repetindo nesse vínculo?'
+  },
+  '21-22':{
+    reading:['Um obstáculo exige considerar outros caminhos','As alternativas esbarram em uma barreira'],
+    scene:'Os Caminhos se abrem aos pés da Montanha. Uma rota pode estar bloqueada, exigir espera ou pedir um desvio. O par convida a examinar o custo de cada opção.',
+    focus:['Comece pelo bloqueio. Os Caminhos sugerem avaliar se há uma rota alternativa e o que você ganha ou perde ao adotá-la.','Comece pelas opções. A Montanha aponta a restrição que precisa ser considerada ao comparar cada rota.'],
+    affection:'Se uma conversa sempre para no mesmo assunto, compare opções concretas de como e quando retomá-la.',
+    work:'Se uma aprovação atrasou, veja se é possível testar uma etapa menor, renegociar o prazo ou seguir por outro canal.',
+    advice:'Dê um nome à barreira e compare dois próximos passos possíveis.',
+    question:'Qual opção continua viável se o obstáculo persistir?'
+  },
+  '24-25':{
+    reading:['O afeto pede forma e continuidade','Um compromisso ganha sentido afetivo'],
+    scene:'O Coração dá calor ao Anel. O afeto traz o motivo para se aproximar, e o Anel mostra o combinado que pode sustentar essa proximidade ao longo do tempo.',
+    focus:['Comece pelo sentimento. O Anel pergunta que gesto, acordo ou compromisso pode dar continuidade ao que se sente.','Comece pelo vínculo assumido. O Coração traz à leitura a satisfação, o entusiasmo ou a dedicação ainda presentes nesse compromisso.'],
+    affection:'O par ajuda a conversar sobre como as duas pessoas demonstram cuidado e o que desejam construir juntas.',
+    work:'Um projeto querido pode ganhar continuidade quando há um acordo claro sobre dedicação, frequência e entregas.',
+    advice:'Transforme a vontade de estar presente em um compromisso que caiba na rotina.',
+    question:'Qual gesto repetido tornaria esse compromisso perceptível?'
+  },
+  '25-27':{
+    reading:['Um acordo precisa ficar por escrito','Uma mensagem esclarece os termos de um acordo'],
+    scene:'A Carta coloca em palavras o que o Anel sustenta ao longo do tempo. O par chama atenção para a relação entre prometer, registrar e entender os termos de um compromisso.',
+    focus:['O acordo é o centro. A Carta indica um registro, mensagem ou documento que ajuda a esclarecer o que foi combinado.','O registro é o centro. O Anel chama atenção para a obrigação ou a parceria que o documento formaliza, renova ou descreve.'],
+    affection:'Escrever o que foi combinado pode ajudar a organizar planos compartilhados e verificar se as duas pessoas entenderam a mesma coisa.',
+    work:'Uma proposta aceita por escrito permite conferir o escopo, as entregas, os responsáveis e as datas.',
+    advice:'Revise os termos e confirme com a outra parte o que cada pessoa entendeu.',
+    question:'Qual detalhe merece ser registrado antes de seguir?'
+  },
+  '28-29':{
+    reading:['O papel de duas pessoas na mesma situação','A mesma relação vista pela outra pessoa'],
+    scene:'Duas figuras ocupam a mesa. Homem e Mulher funcionam aqui como cartas que representam pessoas. A pergunta de partida e as cartas vizinhas ajudam a entender o papel de cada uma.',
+    focus:['Observe a situação a partir da pessoa indicada pelo Homem. A pessoa indicada pela Mulher entra como referência para entender a relação em foco.','Observe a situação a partir da pessoa indicada pela Mulher. A pessoa indicada pelo Homem passa a ser a referência para entender essa mesma relação.'],
+    affection:'Explore o lugar de cada pessoa no vínculo, as expectativas já conversadas e o que ainda precisa ser dito.',
+    work:'O par pode orientar uma leitura sobre quem participa de uma decisão, o que cada pessoa pensa e como as responsabilidades se encontram.',
+    advice:'Defina de quem é o ponto de vista antes de interpretar o vínculo.',
+    question:'O que muda na leitura quando você troca a pessoa de referência?'
+  }
+};
+function toneOf(a,b){const x=X[a.id].tom,y=X[b.id].tom;
+  if(x>=0&&y>=0&&(x+y)>0)return['Favorável','t-pos'];
+  if(x<=0&&y<=0&&(x+y)<0)return['Desafiadora','t-neg'];
+  if(x*y<0)return['Mista','t-mix'];return['Neutra','t-neu']}
+
+function readingFor(a,p){
+  return STUDY_PAIRS[p.a+'-'+p.b]?.reading[a.id===p.a?0:1]??p.reading;
+}
+
+function explain(a,b){
+  const A=X[a.id],B=X[b.id],p=pairOf(a.id,b.id);
+  const tone=toneOf(a,b),reading=readingFor(a,p),example=STUDY_PAIRS[p.a+'-'+p.b];
+  if(example){
+    const direction=a.id===p.a?0:1;
+    return{reading,tone,encontro:example.scene,
+      ordem:example.focus[direction],inverso:example.focus[1-direction],
+      amor:example.affection,trab:example.work,cons:example.advice,perg:example.question};
+  }
+  const scene=`Imagine ${A.img} ao lado de ${B.img}. A expressão “${p.reading.toLocaleLowerCase('pt-BR')}” é o ponto de partida do par.`;
+  const person=A.p||B.p?' A carta que representa uma pessoa ajuda a identificar de quem é o ponto de vista ou quem participa da situação.':'';
+  return{reading,tone,encontro:scene+person,
+    ordem:`${The(a)} ${vb(a,'abre','abrem')} a leitura com ${A.foco}. ${The(b)} ${vb(b,'acrescenta','acrescentam')} a nuance de algo ${B.qual}.`,
+    inverso:`${The(b)} ${vb(b,'abre','abrem')} a leitura com ${B.foco}. ${The(a)} ${vb(a,'acrescenta','acrescentam')} a nuance de algo ${A.qual}.`,
+    amor:`Considere ${A.amorN}. A segunda carta sugere uma dinâmica ${B.amorQ}.`,
+    trab:`Considere ${A.trabN}. A segunda carta aponta para um cenário ${B.trabQ}.`,
+    cons:B.cons,perg:A.perg};
+}
+
+/* ---------- arte das cartas ---------- */
+function el(t,c,txt){const x=document.createElement(t);if(c)x.className=c;if(txt!=null)x.textContent=txt;return x}
+function art(c){
+  const d=el('div','art'), face=el('span','deck-face'), index=c.id-1;
+  d.setAttribute('aria-hidden','true');
+  face.style.setProperty('--card-x',(index%6)*20+'%');
+  face.style.setProperty('--card-y',Math.floor(index/6)*20+'%');
+  d.append(el('span','fn',pad(c.id)),el('span','fs',symbols[index]),face);
+  return d;
+}
+
+/* ---------- transição entre seções ---------- */
+const veil=$('veil');
+let pendingSection=null;
+function go(hash){
+  const target=$(hash.slice(1));
+  if(!target)return;
+  if(pendingSection){pendingSection=target;$('veilLabel').textContent=target.dataset.title;return}
+  if(motionPreference.matches||hash===location.hash){jumpToSection(target);return}
+
+  pendingSection=target;
+  $('veilLabel').textContent=target.dataset.title;
+  veil.classList.add('on');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    veil.classList.add('close');
+    setTimeout(()=>jumpToSection(pendingSection),390);
+    setTimeout(()=>veil.classList.remove('close'),550);
+    setTimeout(()=>{
+      const target=pendingSection;
+      pendingSection=null;
+      veil.classList.remove('on');
+      if(location.hash!=='#'+target.id)go('#'+target.id);
+    },930);
+  }));
+}
+function jumpToSection(target){
+  const hash='#'+target.id;
+  if(location.hash!==hash)history.pushState(null,'',hash);
+  revealNow(target);
+  if(target.id==='inicio')scrollTo({top:0,behavior:'instant'});
+  else target.scrollIntoView({behavior:'instant',block:'start'});
+  const heading=target.querySelector('h1,h2');
+  heading.tabIndex=-1;
+  heading.focus({preventScroll:true});
+  onScroll();
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-go]');
+  if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  go(a.getAttribute('href'));
+});
+
+/* ---------- revelação ao rolar ---------- */
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+function revealNow(sec){sec.querySelectorAll('[data-reveal],.catalog').forEach(n=>n.classList.add('in'))}
+document.querySelectorAll('[data-reveal],.divider,.catalog').forEach(n=>io.observe(n));
+document.querySelectorAll('.divider path,.divider circle').forEach(p=>{try{p.style.setProperty('--len',Math.ceil(p.getTotalLength()))}catch{}});
+
+/* título do hero palavra a palavra */
+(function(){const h=$('heroTitle');const nodes=[...h.childNodes];h.textContent='';let i=0;
+  for(const n of nodes){const isEm=n.nodeType===1;const words=n.textContent.split(/(\s+)/);
+    for(const w of words){if(!w.trim()){h.append(w);continue}const s=el('span','w',w);s.style.animationDelay=(.25+i++*.12)+'s';if(isEm){const em=document.createElement('em');em.append(s);h.append(em)}else h.append(s)}}})();
+
+/* navegação: estado, progresso e seção ativa */
+const nav=$('nav'),prog=$('progress'),links=[...document.querySelectorAll('.navlinks a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+let ticking=false;
+function onScroll(){ticking=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  nav.classList.toggle('solid',y>40);prog.style.transform=`scaleX(${h>0?y/h:0})`;
+  if(!motionPreference.matches&&y<innerHeight)$('heroBg').style.translate=`0 ${y*.25}px`;
+  let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=i});
+  links.forEach((a,i)=>{
+    const active=i===cur;
+    a.classList.toggle('on',active);
+    if(active)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  })}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+
+/* poeira dourada */
+(function(){if(motionPreference.matches)return;const cv=$('dust'),cx=cv.getContext('2d');let W,H,parts=[],frame=0,dpr=Math.min(devicePixelRatio||1,2);
+  function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+  function mk(){return{x:Math.random()*W,y:H+Math.random()*H*.5,r:Math.random()*2.2+.5,v:Math.random()*.45+.15,s:Math.random()*Math.PI*2,a:Math.random()*.6+.25}}
+  function fill(){const n=Math.round(Math.min(140,Math.max(40,W*H/16000)));parts=[];for(let i=0;i<n;i++){const p=mk();p.y=Math.random()*H;parts.push(p)}}size();fill();new ResizeObserver(()=>{size();fill()}).observe(cv);
+  new IntersectionObserver(([e])=>{cancelAnimationFrame(frame);if(e.isIntersecting)frame=requestAnimationFrame(tick)}).observe(cv);
+  function tick(t){if(motionPreference.matches){cx.clearRect(0,0,W,H);return}cx.clearRect(0,0,W,H);for(const p of parts){p.y-=p.v;p.x+=Math.sin(t/1800+p.s)*.25;if(p.y<-10)Object.assign(p,mk());
+    const g=p.a*(.6+.4*Math.sin(t/600+p.s));cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=`rgba(243,214,150,${g})`;cx.shadowBlur=12;cx.shadowColor='rgba(255,200,120,.8)';cx.fill()}frame=requestAnimationFrame(tick)}})();
+
+/* ---------- catálogo ---------- */
+cards.forEach((c,i)=>{const b=el('button','cat');b.type='button';b.dataset.id=c.id;b.style.setProperty('--d',(i%12)*.04+'s');b.style.setProperty('--r',((i%5)-2)*2+'deg');
+  b.append(art(c),el('span','no',pad(c.id)),el('span','nm',c.name));b.setAttribute('aria-label',`${c.name}: ${c.meaning}`);
+  b.onclick=()=>{pick(c.id);go('#combinacoes')};$('catalog').append(b)});
+
+/* ---------- combinações ---------- */
+cards.forEach(c=>{const o=el('option','',`${pad(c.id)} · ${c.name}`);o.value=c.id;$('base').append(o)});
+function renderStudy(a,anim){const s=$('study'),A=X[a.id];s.replaceChildren();const info=el('div','study-info');
+  info.append(el('div','eyebrow',`Carta ${pad(a.id)} em estudo`),el('h3','',a.name),el('p','ess',A.ess));
+  const kw=el('div','kw');a.meaning.split(/,\s*| e /).forEach(k=>kw.append(el('span','',k.trim())));info.append(kw);
+  const dl=el('dl');[['Como foco',cap(A.foco)+'.'],['Conselho',A.cons],['Reflexão',A.perg]].forEach(([t,d])=>dl.append(el('dt','',t),el('dd','',d)));info.append(dl);
+  s.append(art(a),info);if(anim){s.classList.remove('swap');void s.offsetWidth;s.classList.add('swap')}}
+function show(anim=true){
+  const a=byId.get(+$('base').value);renderStudy(a,anim);
+  const q=norm($('filter').value);
+  const list=cards.filter(b=>{if(b.id===a.id)return false;if(!q)return true;const p=pairOf(a.id,b.id),B=X[b.id];
+    return norm(`${pad(b.id)} ${b.id} ${b.name} ${b.meaning} ${p.reading} ${readingFor(a,p)} ${B.foco} ${B.qual} ${B.amorN} ${B.trabN}`).includes(q)});
+  $('count').textContent=`${list.length} de 35 combinações com ${the(a)}`;
+  const dest=$('results');dest.replaceChildren();
+  list.forEach((b,i)=>{const p=pairOf(a.id,b.id),[tl,tc]=toneOf(a,b),t=el('button','tile');t.type='button';t.style.setProperty('--d',Math.min(i*.03,.6)+'s');
+    const duo=el('div','duo');duo.append(art(a),art(b));const tx=el('div');
+    const meta=el('div');meta.append(el('span','tone '+tc,tl),el('span','more','Ler interpretação →'));
+    tx.append(el('h3','',`${a.name} + ${b.name}`),el('p','rd',readingFor(a,p)+'.'),meta);t.append(duo,tx);
+    t.onclick=()=>openPair(a,b);dest.append(t)});
+  if(!list.length)dest.append(el('p','empty','Nenhuma combinação corresponde à busca.'));
+  document.querySelectorAll('.cat').forEach(b=>b.classList.toggle('active',b.dataset.id===$('base').value));
+}
+function pick(id){$('base').value=id;$('filter').value='';show()}
+$('base').addEventListener('change',()=>show());$('filter').addEventListener('input',()=>show(false));
+show(false);
+
+/* ---------- diálogo do par ---------- */
+const dlg=$('dlg');let cur=null;
+function blk(title,...ps){const d=el('div','blk');d.append(el('h3','',title));ps.forEach(p=>d.append(typeof p==='string'?el('p','',p):p));return d}
+function renderPair(a,b){cur=[a,b];const e=explain(a,b);
+  const cs=$('dlgCards');
+  cs.replaceChildren(...[a,b].map((card,i)=>{
+    const figure=el('figure');
+    figure.append(art(card),el('figcaption','',i===0?'1. Foco':'2. Nuance'));
+    return figure;
+  }));
+  cs.classList.remove('go');void cs.offsetWidth;cs.classList.add('go');
+  $('dlgTitle').textContent=`${a.name} + ${b.name}`;$('dlgReading').textContent=e.reading+'.';
+  const tone=$('dlgTone');tone.className='tone '+e.tone[1];tone.textContent='Combinação '+e.tone[0].toLowerCase();
+  const body=$('dlgBody');body.replaceChildren(
+    blk('O encontro dos símbolos',e.encontro),
+    blk('Nesta ordem',e.ordem),
+    blk(`Na ordem inversa · ${b.name} + ${a.name}`,e.inverso),
+    (()=>{const two=el('div','two');two.append(blk('Nos afetos',e.amor),blk('No trabalho e nos projetos',e.trab));return two})(),
+    blk('Conselho do par',el('p','quote',e.cons)),
+    blk('Para refletir',el('p','quote',e.perg))
+  );body.classList.remove('go');void body.offsetWidth;body.classList.add('go');
+  $('dlgStudy').textContent=`Estudar ${the(a)}`;
+}
+function resetPairScroll(){dlg.querySelector('.dlg-scroll').scrollTop=0}
+function openPair(a,b){renderPair(a,b);if(!dlg.open)dlg.showModal();resetPairScroll()}
+$('dlgSwap').onclick=()=>{renderPair(cur[1],cur[0]);resetPairScroll()};
+$('dlgClose').onclick=()=>dlg.close();
+$('dlgStudy').onclick=()=>{const id=cur[0].id;dlg.close();pick(id);go('#combinacoes')};
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* ---------- tiragens ---------- */
+const methods=[
+ {name:'Carta única',n:1,desc:'Uma imagem central para a pergunta do dia.',labels:['Tema'],cls:''},
+ {name:'Linha de três',n:3,desc:'Contexto, tema e desdobramento: leia da esquerda para a direita.',labels:['Contexto','Tema','Desdobramento'],cls:''},
+ {name:'Cruz',n:5,desc:'O centro e as quatro forças que o cercam.',labels:['Centro','Influência','Desafio','Recurso','Conselho'],cls:'cross'},
+ {name:'Quadro de nove',n:9,desc:'Leia o centro, depois as linhas (tempo) e as colunas (temas).',cls:'grid9'},
+ {name:'Mandala',n:12,desc:'Doze posições, como as casas de uma roda, para explorar diferentes áreas da vida.',cls:'mandala'},
+ {name:'Mesa Real',n:36,desc:'O Grand Tableau: todas as cartas em uma visão ampla da vida.',cls:'real'}];
+let method=1,drawn=[],vis=new Set();
+function methodsUI(){const m=$('methods');m.replaceChildren();methods.forEach((x,i)=>{const b=el('button','chip'+(i===method?' on':''));b.type='button';b.append(x.name,el('small','','· '+x.n));
+  b.setAttribute('aria-pressed',String(i===method));
+  b.onclick=()=>{method=i;drawn=[];vis.clear();methodsUI();m.children[i].focus();tableUI(true)};m.append(b)});$('methodDesc').textContent=methods[method].desc;
+  $('realScrollHelp').classList.toggle('visible',methods[method].cls==='real')}
+function shuffle(){const a=cards.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}drawn=a.slice(0,methods[method].n);vis.clear();tableUI(true)}
+function tableUI(deal){const m=methods[method],t=$('table');t.replaceChildren();const was=t.classList.contains('in');t.className='tabletop '+m.cls+(was?' in':'');
+  t.scrollLeft=0;
+  if(m.cls==='real'){t.tabIndex=0;t.setAttribute('role','region');t.setAttribute('aria-label','Mesa Real')}
+  else{t.removeAttribute('tabindex');t.removeAttribute('role');t.removeAttribute('aria-label')}
+  for(let i=0;i<m.n;i++){const slot=el('div','slot'),c=drawn[i],open=vis.has(i)&&c;
+    const f=el('button','flip'+(open?' open':''));f.type='button';
+    if(deal){f.style.setProperty('--d',Math.min(i*(m.n>12?.025:.09),1)+'s');f.style.setProperty('--fx',((i%3)-1)*40+'px')}else f.style.animation='none';
+    const inner=el('div','inner'),back=el('div','face back'),front=el('div','face front');if(c)front.append(art(c));inner.append(back,front);f.append(inner);
+    f.setAttribute('aria-label',open?c.name:'Virar carta '+(i+1));
+    f.onclick=()=>{if(!drawn.length){shuffle();return}if(vis.has(i)){pick(drawn[i].id);go('#combinacoes')}else{vis.add(i);f.classList.add('open');f.setAttribute('aria-label',drawn[i].name);lbl.querySelector('b').textContent=drawn[i].name;pairsUI()}};
+    const lbl=el('span','lbl',m.labels?.[i]||String(i+1));lbl.append(el('b','',open?c.name:' '));slot.append(f,lbl);t.append(slot)}
+  pairsUI()}
+function pairIdx(){const m=methods[method],n=drawn.length,out=[];if(m.cls==='cross'){for(let k=1;k<n;k++)out.push([0,k]);return out}const cols=m.cls==='grid9'?3:m.cls==='real'?9:n;for(let i=0;i<n-1;i++)if((i+1)%cols)out.push([i,i+1]);return out}
+function pairsUI(){const o=$('drawPairs');o.replaceChildren();
+  if(!drawn.length){o.append(el('p','hint','Embaralhe para dar as cartas — depois toque em cada uma para virá-la.'));return}
+  if(drawn.length===1&&vis.has(0)){const c=drawn[0];const b=el('div','pl');b.style.cursor='default';b.append(el('b','',c.name),el('span','',X[c.id].ess));o.append(b);return}
+  for(const [i,j] of pairIdx())if(vis.has(i)&&vis.has(j)){const a=drawn[i],b=drawn[j],p=pairOf(a.id,b.id),r=el('button','pl');r.type='button';
+    r.append(el('b','',`${a.name} + ${b.name}`),el('span','',readingFor(a,p)+'.'),el('em','','Ler →'));r.onclick=()=>openPair(a,b);o.append(r)}
+  if(!o.children.length)o.append(el('p','hint','Vire duas cartas vizinhas para ver a leitura do par.'))}
+$('draw').onclick=shuffle;
+$('reveal').onclick=()=>{if(!drawn.length)shuffle();const fl=[...$('table').querySelectorAll('.flip')];drawn.forEach((c,i)=>{if(vis.has(i))return;vis.add(i);setTimeout(()=>{if(!fl[i].isConnected)return;fl[i].classList.add('open');fl[i].setAttribute('aria-label',c.name);fl[i].nextSibling.querySelector('b').textContent=c.name},motionPreference.matches?0:i*(drawn.length>12?35:120))});setTimeout(pairsUI,motionPreference.matches?0:Math.min(drawn.length*120,1400))};
+$('reset').onclick=()=>{drawn=[];vis.clear();tableUI(true)};
+methodsUI();tableUI(false);
+</script>
+</body>
+</html>
